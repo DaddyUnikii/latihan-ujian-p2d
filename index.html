@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Latihan Ujian Kelas 2 SD — Final Test P2D (Day 2)</title>
+  <style>
+    :root {
+      --bg: #eff6ff;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --sky: #38bdf8;
+      --accent: #f59e0b;
+      --accent-soft: #fef3c7;
+      --pink-soft: #fce7f3;
+      --green: #16a34a;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --ok-bg: #dcfce7;
+      --ok-border: #16a34a;
+      --ok-text: #166534;
+      --bad-bg: #fee2e2;
+      --bad-border: #dc2626;
+      --bad-text: #991b1b;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', 'Nunito', system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.16), transparent 32%),
+        radial-gradient(circle at 88% 15%, rgba(251, 191, 36, 0.18), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 18px 14px 70px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    /* Header Banner */
+    .hero {
+      background: linear-gradient(135deg, #2563eb 0%, #3b82f6 55%, #0ea5e9 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 24px 26px;
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.22);
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "⭐";
+      position: absolute;
+      right: 22px;
+      top: 12px;
+      font-size: 52px;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge {
+      display: inline-block;
+      background: #fde047;
+      color: #1e293b;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    .save-pill {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .hero h1 {
+      margin: 10px 0 6px;
+      font-size: 25px;
+      line-height: 1.25;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 14.5px;
+      opacity: 0.95;
+    }
+
+    /* Student Identity Box */
+    .student-box {
+      background: #fff;
+      border: 2px solid #dbeafe;
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    .student-field {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .student-field input {
+      flex: 1;
+      border: none;
+      border-bottom: 2px dashed #93c5fd;
+      padding: 5px 6px;
+      font-size: 15px;
+      font-family: inherit;
+      font-weight: 600;
+      color: var(--text);
+      background: transparent;
+      outline: none;
+    }
+    .student-field input:focus {
+      border-bottom-color: var(--primary);
+    }
+
+    /* Sticky Toolbar */
+    .toolbar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 2px solid #dbeafe;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      position: sticky;
+      top: 8px;
+      z-index: 30;
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.09);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 14px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--primary); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary { background: #16a34a; color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: #1e293b; }
+    .btn-amber { background: #fbbf24; color: #1e293b; }
+    .btn-blue { background: var(--primary); color: #fff; }
+    .btn-unlocked { background: #7c3aed; color: #fff; }
+
+    /* Progress Bar */
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fff;
+      border: 2px solid #dbeafe;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+    .progress-wrap {
+      flex: 1;
+      min-width: 180px;
+      background: #e2e8f0;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #2563eb, #16a34a);
+      transition: width 0.25s ease;
+    }
+
+    /* Score Banner */
+    .score-banner {
+      display: none;
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border: 2.5px solid #f59e0b;
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.18);
+    }
+    .score-banner.show { display: block; }
+    .score-stars {
+      font-size: 30px;
+      letter-spacing: 4px;
+      margin-bottom: 4px;
+    }
+    .score-banner h2 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      color: #92400e;
+    }
+    .score-banner p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #78350f;
+      font-weight: 600;
+    }
+
+    /* Section Header */
+    .subject-header {
+      background: #fff;
+      border-left: 7px solid var(--accent);
+      border-radius: 14px;
+      padding: 15px 18px;
+      margin: 18px 0 14px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+    }
+    .subject-header h2 {
+      margin: 0 0 4px;
+      font-size: 19px;
+      color: var(--primary-dark);
+    }
+    .subject-header p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .part-banner {
+      background: linear-gradient(90deg, #dbeafe, #e0f2fe);
+      color: #1e3a8a;
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 11px 16px;
+      margin: 18px 0 12px;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .topic-divider {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #92400e;
+      border: 1.5px solid #fcd34d;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin: 12px 0 10px;
+    }
+
+    /* Reading Box */
+    .reading-box {
+      background: #fffbeb;
+      border: 2px dashed #f59e0b;
+      border-radius: 14px;
+      padding: 15px 18px;
+      margin: 10px 0 14px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .reading-box h4 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      color: #b45309;
+    }
+    .reading-box p, .reading-box ol {
+      margin: 4px 0;
+      font-size: 15px;
+      color: #1e293b;
+    }
+    .reading-box ol { padding-left: 22px; }
+
+    /* Question Card */
+    .q-card {
+      background: var(--card);
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03);
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .q-text {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 28px;
+      padding: 0 6px;
+      margin-right: 6px;
+      border-radius: 8px;
+      background: #dbeafe;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .options {
+      display: grid;
+      gap: 9px;
+    }
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 15.5px;
+      background: #f8fafc;
+      transition: all 0.12s ease;
+    }
+    .opt-label:hover {
+      border-color: #93c5fd;
+      background: #eff6ff;
+    }
+    .opt-label input[type="radio"] {
+      accent-color: var(--primary);
+      transform: scale(1.25);
+      cursor: pointer;
+    }
+    .opt-key {
+      font-weight: 800;
+      color: var(--primary-dark);
+      min-width: 22px;
+    }
+    .opt-label.selected {
+      border-color: var(--primary);
+      background: #dbeafe;
+      font-weight: 600;
+    }
+    .opt-label.correct {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-weight: 700;
+    }
+    .opt-label.wrong {
+      border-color: var(--bad-border);
+      background: var(--bad-bg);
+      color: var(--bad-text);
+    }
+
+    /* Essay Pen Canvas & Typing Mode */
+    .essay-tools {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: #e2e8f0;
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .mini-btn {
+      border: none;
+      background: transparent;
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .mini-btn.active {
+      background: #fff;
+      color: var(--primary-dark);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    }
+    .pen-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .color-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2.5px solid #fff;
+      box-shadow: 0 0 0 1.5px #94a3b8;
+      cursor: pointer;
+    }
+    .color-dot.active {
+      box-shadow: 0 0 0 2.5px var(--primary);
+      transform: scale(1.1);
+    }
+    .tool-chip {
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .tool-chip:active { background: #f1f5f9; }
+
+    .canvas-wrap {
+      position: relative;
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      overflow: hidden;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          #ffffff 0px,
+          #ffffff 35px,
+          #dbeafe 35px,
+          #dbeafe 37px
+        );
+    }
+    .pen-canvas {
+      display: block;
+      width: 100%;
+      height: 152px;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .canvas-hint {
+      position: absolute;
+      bottom: 6px;
+      right: 10px;
+      font-size: 11px;
+      color: #94a3b8;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .essay-input {
+      width: 100%;
+      min-height: 90px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 15.5px;
+      color: var(--text);
+      background: #f8fafc;
+      resize: vertical;
+      outline: none;
+    }
+    .essay-input:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .print-lines { display: none; }
+    .print-line {
+      border-bottom: 1px dashed #64748b;
+      height: 26px;
+      width: 100%;
+    }
+
+    .explain {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: #f0fdf4;
+      border-left: 4px solid #16a34a;
+      font-size: 14px;
+      color: #166534;
+    }
+    .explain.show { display: block; }
+
+    /* Answer Key Section (Parent Only) */
+    .key-section {
+      display: none;
+      background: #fff;
+      border: 2px solid #c4b5fd;
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 24px;
+    }
+    .key-section.show { display: block; }
+    .key-section h3 {
+      margin: 0 0 10px;
+      color: #5b21b6;
+      font-size: 17px;
+    }
+    .key-section h4 {
+      margin: 14px 0 8px;
+      color: #334155;
+      font-size: 14.5px;
+    }
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+      gap: 6px;
+      font-size: 13.5px;
+    }
+    .key-item {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 8px;
+      padding: 5px 8px;
+      text-align: center;
+      font-weight: 800;
+      color: #4c1d95;
+    }
+    .essay-key-list {
+      margin: 0;
+      padding-left: 22px;
+      font-size: 14px;
+    }
+    .essay-key-list li {
+      margin-bottom: 6px;
+      line-height: 1.45;
+    }
+
+    /* PIN Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 24px;
+      width: 100%;
+      max-width: 360px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+      text-align: center;
+    }
+    .modal-card h3 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      color: var(--primary-dark);
+    }
+    .modal-card p {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .pin-input {
+      width: 100%;
+      padding: 12px;
+      font-size: 20px;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 6px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      outline: none;
+      margin-bottom: 10px;
+    }
+    .pin-input:focus { border-color: var(--primary); }
+    .pin-err {
+      color: #dc2626;
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 18px;
+      margin-bottom: 10px;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #fff !important;
+        padding: 0;
+        font-size: 11.5pt;
+      }
+      .container { max-width: 100%; }
+      .toolbar, .status-bar, .score-banner, .no-print, .essay-tools, .canvas-hint, .modal-backdrop {
+        display: none !important;
+      }
+      .hero {
+        background: #fff !important;
+        color: #000 !important;
+        border: 2px solid #1e293b;
+        box-shadow: none;
+        padding: 12px 16px;
+        margin-bottom: 10px;
+      }
+      .hero::after { display: none; }
+      .badge, .save-pill {
+        background: #e2e8f0 !important;
+        color: #000 !important;
+        border: none;
+      }
+      .student-box {
+        border: 1.5px solid #334155;
+        box-shadow: none;
+        padding: 9px 14px;
+        margin-bottom: 10px;
+      }
+      .subject-header {
+        border: 1.5px solid #334155;
+        border-left: 6px solid #1e293b;
+        box-shadow: none;
+        margin: 10px 0 8px;
+      }
+      .subject-header h2 { color: #000; }
+      .part-banner {
+        background: #f1f5f9 !important;
+        color: #000 !important;
+        border: 1.5px solid #334155;
+      }
+      .topic-divider {
+        background: #f1f5f9 !important;
+        color: #000 !important;
+        border: 1px solid #64748b;
+      }
+      .reading-box {
+        background: #f8fafc !important;
+        border: 1.5px solid #64748b;
+      }
+      .reading-box h4 { color: #000; }
+      .q-card {
+        border: 1px solid #94a3b8;
+        box-shadow: none;
+        padding: 9px 13px;
+        margin-bottom: 8px;
+        border-radius: 8px;
+      }
+      .q-num {
+        background: transparent;
+        color: #000;
+        padding: 0;
+        min-width: auto;
+      }
+      .opt-label {
+        border: none;
+        background: transparent !important;
+        padding: 2px 4px;
+        color: #000 !important;
+      }
+      .opt-label input[type="radio"] { display: none; }
+      .opt-key { color: #000 !important; }
+      .essay-input { display: none !important; }
+      .canvas-wrap.empty-canvas { display: none !important; }
+      .canvas-wrap.has-drawing {
+        border: 1px solid #94a3b8;
+        display: block !important;
+      }
+      .print-lines.show-on-print { display: block !important; margin-top: 4px; }
+      .explain { display: none !important; }
+
+      body.print-with-keys .key-section {
+        display: block !important;
+        page-break-before: always;
+        break-before: page;
+        border: 1.5px solid #334155;
+      }
+      body.print-no-keys .key-section {
+        display: none !important;
+      }
+      body.print-all .subject-block {
+        display: block !important;
+      }
+      body.print-all #block-bindo {
+        page-break-before: always;
+        break-before: page;
+      }
+    }
+  </style>
+</head>
+<body class="print-no-keys">
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="badge">Final Test P2D • Day 2 • Kelas 2 SD</span>
+        <span class="save-pill" id="saveStatus">💾 Auto-Save Aktif</span>
+      </div>
+      <h1>Latihan Soal Ujian Kelas 2 SD ✨</h1>
+      <p>PKN (50 Soal) &amp; Bahasa Indonesia (50 Soal) — Pilihan Ganda tinggal tap, Esai bisa langsung tulis pakai Pen Tablet!</p>
+    </header>
+
+    <section class="student-box">
+      <div class="student-field">Nama: <input type="text" id="studentName" placeholder="Tulis nama di sini..." oninput="saveMeta()" /></div>
+      <div class="student-field">Kelas: <input type="text" id="studentClass" value="2 SD (P2D)" oninput="saveMeta()" /></div>
+      <div class="student-field">Nilai: <input type="text" id="printScore" placeholder="________" readonly /></div>
+    </section>
+
+    <nav class="toolbar no-print">
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-pkn" onclick="switchTab('pkn')">📘 PKN (50)</button>
+        <button class="tab-btn" id="tab-bindo" onclick="switchTab('bindo')">📗 B. Indonesia (50)</button>
+        <button class="tab-btn" id="tab-all" onclick="switchTab('all')">📚 Semua (100)</button>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="gradeQuiz()">✅ Cek Nilai</button>
+        <button class="btn btn-secondary" onclick="resetQuiz()">🔄 Ulangi</button>
+        <button class="btn btn-amber" id="parentBtn" onclick="handleParentAccess()">🔒 Kunci Ortu</button>
+        <button class="btn btn-blue" onclick="printPDF(false)">🖨️ PDF Soal</button>
+        <button class="btn btn-secondary hidden" id="pdfKeyBtn" onclick="printPDF(true)">🖨️ PDF + Kunci</button>
+      </div>
+    </nav>
+
+    <div class="status-bar no-print">
+      <span id="progressText">Terjawab: 0 / 50 soal</span>
+      <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <div class="score-banner no-print" id="scoreBanner">
+      <div class="score-stars" id="scoreStars">⭐⭐⭐</div>
+      <h2 id="scoreTitle">Nilai Pilihan Ganda: 0</h2>
+      <p id="scoreDesc">Ayo semangat belajar!</p>
+    </div>
+
+    <!-- PKN SECTION -->
+    <main id="block-pkn" class="subject-block">
+      <div class="subject-header">
+        <h2>📘 BAGIAN A — PENDIDIKAN PANCASILA / PKN (50 SOAL)</h2>
+        <p>40 Pilihan Ganda (No. 1–40) + 10 Esai (No. 41–50) • Materi: Lima Simbol Pancasila, Penerapan Pancasila, Aturan, Hak &amp; Kewajiban</p>
+      </div>
+      <div id="pkn-list"></div>
+    </main>
+
+    <!-- BAHASA INDONESIA SECTION -->
+    <main id="block-bindo" class="subject-block hidden">
+      <div class="subject-header">
+        <h2>📗 BAGIAN B — BAHASA INDONESIA (50 SOAL)</h2>
+        <p>40 Pilihan Ganda (No. 1–40) + 10 Esai (No. 41–50) • Materi: Teks Petunjuk, Fabel, Kata Sifat &amp; Benda, Sinonim &amp; Antonim, Unsur Fabel</p>
+      </div>
+      <div id="bindo-list"></div>
+    </main>
+
+    <!-- ANSWER KEY SECTION (LOCKED BEHIND PARENT PIN) -->
+    <section id="keySection" class="key-section">
+      <h3>🔑 Kunci Jawaban — PKN (50 Soal)</h3>
+      <h4>I. Pilihan Ganda (No. 1–40)</h4>
+      <div class="key-grid" id="key-pkn-pg"></div>
+      <h4>II. Esai / Uraian (No. 41–50)</h4>
+      <ol class="essay-key-list" id="key-pkn-essay" start="41"></ol>
+
+      <h3 style="margin-top:22px;">🔑 Kunci Jawaban — Bahasa Indonesia (50 Soal)</h3>
+      <h4>I. Pilihan Ganda (No. 1–40)</h4>
+      <div class="key-grid" id="key-bindo-pg"></div>
+      <h4>II. Esai / Uraian (No. 41–50)</h4>
+      <ol class="essay-key-list" id="key-bindo-essay" start="41"></ol>
+    </section>
+  </div>
+
+  <!-- PIN MODAL -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal-card">
+      <h3>🔒 Mode Orang Tua</h3>
+      <p>Masukkan PIN Orang Tua untuk membuka Kunci Jawaban &amp; Pembahasan.</p>
+      <input type="password" inputmode="numeric" maxlength="6" class="pin-input" id="pinInput" placeholder="••••" onkeydown="if(event.key==='Enter') verifyPin()" />
+      <div class="pin-err" id="pinErr"></div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closePinModal()">Batal</button>
+        <button class="btn btn-blue" onclick="verifyPin()">Buka Kunci</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PARENT_PIN = "2026";
+    const STORAGE_KEY = "latihan_p2d_day2_v2";
+    const LETTERS = ["A", "B", "C"];
+
+    const PKN_QUESTIONS = [
+      // === I. PILIHAN GANDA (1-40) ===
+      {
+        part: "I. PILIHAN GANDA (Tap jawaban A, B, atau C yang paling benar!)",
+        topic: "1. Lima Simbol Pancasila (Soal 1–10)",
+        type: "pg",
+        q: "Dasar negara Indonesia adalah ....",
+        opts: ["Pancasila", "UUD 1945", "Bhinneka Tunggal Ika"],
+        ans: 0,
+        exp: "Pancasila adalah dasar negara Indonesia yang terdiri atas lima sila."
+      },
+      {
+        type: "pg",
+        q: "Lambang negara Indonesia adalah ....",
+        opts: ["Pohon Beringin", "Garuda Pancasila", "Bendera Merah Putih"],
+        ans: 1,
+        exp: "Lambang negara Indonesia adalah Burung Garuda (Garuda Pancasila)."
+      },
+      {
+        type: "pg",
+        q: "Simbol-simbol sila Pancasila terdapat pada bagian ... burung Garuda.",
+        opts: ["sayap", "ekor", "perisai di dada"],
+        ans: 2,
+        exp: "Lima simbol Pancasila terletak pada perisai yang ada di dada burung Garuda."
+      },
+      {
+        type: "pg",
+        q: "Simbol sila pertama Pancasila adalah ....",
+        opts: ["Bintang", "Rantai emas", "Pohon beringin"],
+        ans: 0,
+        exp: "Sila ke-1 (Ketuhanan Yang Maha Esa) dilambangkan dengan Bintang."
+      },
+      {
+        type: "pg",
+        q: "Bunyi sila pertama Pancasila adalah ....",
+        opts: ["Persatuan Indonesia", "Ketuhanan Yang Maha Esa", "Kemanusiaan yang adil dan beradab"],
+        ans: 1,
+        exp: "Bunyi sila pertama adalah Ketuhanan Yang Maha Esa."
+      },
+      {
+        type: "pg",
+        q: "Simbol sila kedua Pancasila adalah ....",
+        opts: ["Kepala banteng", "Padi dan kapas", "Rantai emas"],
+        ans: 2,
+        exp: "Sila ke-2 (Kemanusiaan yang adil dan beradab) dilambangkan dengan Rantai emas."
+      },
+      {
+        type: "pg",
+        q: "Pohon beringin adalah simbol sila ke-... Pancasila.",
+        opts: ["dua", "tiga", "empat"],
+        ans: 1,
+        exp: "Pohon beringin adalah simbol sila ke-3 Pancasila (Persatuan Indonesia)."
+      },
+      {
+        type: "pg",
+        q: "Sila ketiga Pancasila berbunyi ....",
+        opts: ["Persatuan Indonesia", "Ketuhanan Yang Maha Esa", "Keadilan sosial bagi seluruh rakyat Indonesia"],
+        ans: 0,
+        exp: "Sila ke-3 Pancasila berbunyi Persatuan Indonesia."
+      },
+      {
+        type: "pg",
+        q: "Simbol sila keempat Pancasila adalah ....",
+        opts: ["Pohon beringin", "Padi dan kapas", "Kepala banteng"],
+        ans: 2,
+        exp: "Sila ke-4 dilambangkan dengan Kepala Banteng."
+      },
+      {
+        type: "pg",
+        q: "Simbol sila kelima Pancasila adalah ....",
+        opts: ["Bintang dan rantai", "Padi dan kapas", "Kepala banteng"],
+        ans: 1,
+        exp: "Sila ke-5 (Keadilan sosial bagi seluruh rakyat Indonesia) dilambangkan dengan Padi dan Kapas."
+      },
+      {
+        topic: "2. Penerapan Pancasila dalam Kehidupan Sehari-hari (Soal 11–20)",
+        type: "pg",
+        q: "Berdoa sebelum dan sesudah makan merupakan pengamalan Pancasila sila ke-....",
+        opts: ["1", "2", "3"],
+        ans: 0,
+        exp: "Berdoa dan bersyukur kepada Tuhan adalah pengamalan sila ke-1."
+      },
+      {
+        type: "pg",
+        q: "Raka memiliki teman yang berbeda agama. Saat temannya sedang beribadah, sikap Raka sebaiknya ....",
+        opts: ["mengganggunya dengan suara keras", "menghormati dan tidak mengganggunya", "mengejek cara ibadahnya"],
+        ans: 1,
+        exp: "Menghormati teman yang berbeda agama adalah wujud sila ke-1 Pancasila."
+      },
+      {
+        type: "pg",
+        q: "Siti melihat temannya terjatuh dari sepeda, lalu Siti segera menolongnya. Sikap Siti sesuai dengan sila ke-....",
+        opts: ["1", "2", "4"],
+        ans: 1,
+        exp: "Menolong orang lain dengan tulus adalah pengamalan sila ke-2 (Kemanusiaan)."
+      },
+      {
+        type: "pg",
+        q: "Menjenguk teman yang sedang sakit dan berbagi bekal makanan termasuk pengamalan sila yang bersimbol ....",
+        opts: ["Bintang", "Rantai emas", "Kepala banteng"],
+        ans: 1,
+        exp: "Menjenguk teman sakit dan berbagi adalah pengamalan sila ke-2 (simbol Rantai emas)."
+      },
+      {
+        type: "pg",
+        q: "Mengikuti upacara bendera di sekolah dengan tertib adalah contoh penerapan sila ke-....",
+        opts: ["2", "3", "5"],
+        ans: 1,
+        exp: "Upacara bendera menumbuhkan rasa cinta tanah air dan persatuan (sila ke-3)."
+      },
+      {
+        type: "pg",
+        q: "Di kelas ada teman dari berbagai suku dan daerah. Agar tercipta persatuan, kita harus ....",
+        opts: ["bermain hanya dengan yang satu suku", "mengejek logat bicara teman", "bermain bersama tanpa membeda-bedakan"],
+        ans: 2,
+        exp: "Bermain bersama tanpa membeda-bedakan mencerminkan sila ke-3 (Persatuan Indonesia)."
+      },
+      {
+        type: "pg",
+        q: "Kelas 2D akan memilih ketua kelas dengan cara berdiskusi bersama. Kegiatan berdiskusi untuk mencapai kesepakatan disebut ....",
+        opts: ["bertengkar", "musyawarah", "lomba"],
+        ans: 1,
+        exp: "Berdiskusi bersama untuk mengambil keputusan disebut musyawarah (sila ke-4)."
+      },
+      {
+        type: "pg",
+        q: "Jika usulan kita tidak terpilih dalam musyawarah, kita harus menerima keputusan bersama dengan ....",
+        opts: ["lapang dada", "marah-marah", "menangis dan pulang"],
+        ans: 0,
+        exp: "Menerima hasil musyawarah dengan lapang dada adalah pengamalan sila ke-4."
+      },
+      {
+        type: "pg",
+        q: "Ibu membagi kue sama besar kepada kakak dan adik. Sikap ibu mencerminkan sila ke-....",
+        opts: ["3", "4", "5"],
+        ans: 2,
+        exp: "Bersikap adil kepada semua orang adalah pengamalan sila ke-5 (Keadilan sosial)."
+      },
+      {
+        type: "pg",
+        q: "Menyisihkan sebagian uang jajan untuk ditabung dan tidak hidup boros termasuk pengamalan sila ke-....",
+        opts: ["1", "3", "5"],
+        ans: 2,
+        exp: "Rajin menabung dan hemat merupakan pengamalan sila ke-5 Pancasila."
+      },
+      {
+        topic: "3. Aturan di Rumah, Sekolah, dan Lingkungan Sekitar (Soal 21–30)",
+        type: "pg",
+        q: "Aturan dibuat agar kehidupan kita menjadi ....",
+        opts: ["kacau dan ribut", "tertib, aman, dan nyaman", "bosan dan sedih"],
+        ans: 1,
+        exp: "Tujuan aturan adalah menciptakan ketertiban, keamanan, dan kenyamanan bersama."
+      },
+      {
+        type: "pg",
+        q: "Berikut ini yang merupakan contoh aturan di rumah adalah ....",
+        opts: ["memakai seragam sekolah", "merapikan tempat tidur setelah bangun", "mengikuti upacara bendera"],
+        ans: 1,
+        exp: "Merapikan tempat tidur setelah bangun adalah aturan di rumah."
+      },
+      {
+        type: "pg",
+        q: "Sebelum berangkat bermain ke rumah teman, kita sebaiknya ....",
+        opts: ["pergi diam-diam tanpa bilang", "berpamitan kepada orang tua", "membanting pintu rumah"],
+        ans: 1,
+        exp: "Berpamitan kepada orang tua adalah aturan sopan santun di rumah."
+      },
+      {
+        type: "pg",
+        q: "Setelah selesai bermain mainan di ruang tamu, yang harus kamu lakukan adalah ....",
+        opts: ["membiarkan mainan berserakan", "merapikan mainan kembali ke tempatnya", "menyuruh adik merapikan semuanya"],
+        ans: 1,
+        exp: "Merapikan mainan setelah bermain membuat rumah tetap rapi dan aman."
+      },
+      {
+        type: "pg",
+        q: "Aturan di rumah harus dipatuhi oleh ....",
+        opts: ["anak-anak saja", "ibu saja", "semua anggota keluarga"],
+        ans: 2,
+        exp: "Semua anggota keluarga (ayah, ibu, kakak, adik) wajib menaati aturan di rumah."
+      },
+      {
+        type: "pg",
+        q: "Contoh aturan yang berlaku di sekolah adalah ....",
+        opts: ["datang tepat waktu dan memakai seragam rapi", "menonton TV sampai larut malam", "tidur siang di rumah"],
+        ans: 0,
+        exp: "Datang tepat waktu dan berseragam rapi adalah tata tertib di sekolah."
+      },
+      {
+        type: "pg",
+        q: "Saat guru sedang menjelaskan pelajaran di depan kelas, sikap siswa yang benar adalah ....",
+        opts: ["mengobrol dengan teman sebangku", "mendengarkan dengan tenang", "berlari-lari di dalam kelas"],
+        ans: 1,
+        exp: "Mendengarkan penjelasan guru dengan tenang adalah aturan belajar di kelas."
+      },
+      {
+        type: "pg",
+        q: "Contoh aturan di lingkungan sekitar (masyarakat) adalah ....",
+        opts: ["membuang sampah ke dalam selokan", "membuang sampah pada tempatnya", "mencoret-coret tembok tetangga"],
+        ans: 1,
+        exp: "Membuang sampah pada tempatnya menjaga kebersihan lingkungan sekitar."
+      },
+      {
+        type: "pg",
+        q: "Saat ingin menyeberang jalan raya yang ramai, kita sebaiknya menyeberang di ....",
+        opts: ["tengah jalan sembarangan", "zebra cross atau jembatan penyeberangan", "tikungan jalan"],
+        ans: 1,
+        exp: "Menyeberang di zebra cross atau jembatan penyeberangan adalah aturan keselamatan di jalan."
+      },
+      {
+        type: "pg",
+        q: "Saat mengantre membeli tiket di taman bermain, sikap yang sesuai aturan adalah ....",
+        opts: ["menyerobot antrean di depan", "berdiri antre dengan tertib", "mendorong orang di depan"],
+        ans: 1,
+        exp: "Mengantre dengan tertib adalah aturan di tempat umum agar semua nyaman."
+      },
+      {
+        topic: "4. Hak dan Kewajiban di Rumah dan Sekolah (Soal 31–40)",
+        type: "pg",
+        q: "Segala sesuatu yang harus kita terima atau dapatkan disebut ....",
+        opts: ["kewajiban", "hak", "aturan"],
+        ans: 1,
+        exp: "Hak adalah segala sesuatu yang berhak kita terima atau peroleh."
+      },
+      {
+        type: "pg",
+        q: "Segala sesuatu yang harus kita lakukan dengan penuh tanggung jawab disebut ....",
+        opts: ["hak", "hadiah", "kewajiban"],
+        ans: 2,
+        exp: "Kewajiban adalah sesuatu yang wajib kita laksanakan dengan tanggung jawab."
+      },
+      {
+        type: "pg",
+        q: "Berikut ini yang merupakan hak anak di rumah adalah ....",
+        opts: ["mendapatkan kasih sayang dan makanan bergizi", "membantu ibu menyapu lantai", "merapikan kamar tidur"],
+        ans: 0,
+        exp: "Mendapat kasih sayang dan makanan bergizi dari orang tua adalah hak anak di rumah."
+      },
+      {
+        type: "pg",
+        q: "Mendapatkan waktu untuk bermain dan beristirahat di rumah termasuk ....",
+        opts: ["kewajiban anak di rumah", "hak anak di rumah", "tugas guru di sekolah"],
+        ans: 1,
+        exp: "Waktu bermain dan istirahat yang cukup adalah hak anak di rumah."
+      },
+      {
+        type: "pg",
+        q: "Berikut ini yang termasuk kewajiban anak di rumah adalah ....",
+        opts: ["mendapat uang saku", "menghormati dan mematuhi nasihat orang tua", "mendapat baju baru"],
+        ans: 1,
+        exp: "Menghormati dan mematuhi nasihat orang tua adalah kewajiban anak di rumah."
+      },
+      {
+        type: "pg",
+        q: "Berikut ini yang merupakan hak siswa di sekolah adalah ....",
+        opts: ["melaksanakan piket kelas", "mendapatkan pelajaran dan bimbingan dari guru", "memakai seragam rapi"],
+        ans: 1,
+        exp: "Mendapat ilmu dan bimbingan dari guru adalah hak setiap siswa di sekolah."
+      },
+      {
+        type: "pg",
+        q: "Siswa boleh meminjam buku di perpustakaan sekolah dan bertanya jika belum paham pelajaran. Hal tersebut adalah ... siswa di sekolah.",
+        opts: ["hak", "kewajiban", "hukuman"],
+        ans: 0,
+        exp: "Menggunakan fasilitas sekolah dan bertanya pada guru adalah hak siswa."
+      },
+      {
+        type: "pg",
+        q: "Berikut ini yang merupakan kewajiban siswa di sekolah adalah ....",
+        opts: ["mendapat nilai rapor", "mengerjakan tugas dan menjaga kebersihan kelas", "belajar di ruang kelas yang nyaman"],
+        ans: 1,
+        exp: "Mengerjakan tugas/PR dan menjaga kebersihan kelas adalah kewajiban siswa."
+      },
+      {
+        type: "pg",
+        q: "Dina selalu melaksanakan jadwal piket kelas dengan rajin. Dina telah melaksanakan ... di sekolah.",
+        opts: ["haknya", "kewajibannya", "hukumannya"],
+        ans: 1,
+        exp: "Melaksanakan piket kelas sesuai jadwal adalah kewajiban siswa di sekolah."
+      },
+      {
+        type: "pg",
+        q: "Jika semua siswa melaksanakan kewajiban menjaga kebersihan kelas, maka siswa akan mendapatkan haknya, yaitu ....",
+        opts: ["kelas yang kotor dan bau", "belajar di kelas yang bersih dan nyaman", "ditegur oleh kepala sekolah"],
+        ans: 1,
+        exp: "Melaksanakan kewajiban menjaga kebersihan membuat kita mendapat hak belajar di kelas yang nyaman."
+      },
+
+      // === II. ESAI / URAIAN (41-50) ===
+      {
+        part: "II. ESAI / URAIAN (Tulis jawabanmu langsung pakai Pen Tablet atau Mode Ketik!)",
+        type: "essay",
+        q: "Sebutkan lima simbol Pancasila dari sila ke-1 sampai sila ke-5 secara berurutan!",
+        ansText: "1) Bintang, 2) Rantai emas, 3) Pohon beringin, 4) Kepala banteng, 5) Padi dan kapas."
+      },
+      {
+        type: "essay",
+        q: "Apa arti simbol Padi dan Kapas pada sila kelima Pancasila?",
+        ansText: "Padi melambangkan pangan (makanan) dan kapas melambangkan sandang (pakaian), yaitu kebutuhan pokok semua rakyat Indonesia."
+      },
+      {
+        type: "essay",
+        q: "Sebutkan 2 contoh penerapan sila pertama Pancasila dalam kehidupan sehari-hari!",
+        ansText: "Contoh: Berdoa sebelum makan/belajar/tidur, rajin beribadah, bersyukur kepada Tuhan, dan menghormati teman yang berbeda agama."
+      },
+      {
+        type: "essay",
+        q: "Sebutkan 2 contoh penerapan sila kedua Pancasila di sekolah!",
+        ansText: "Contoh: Menolong teman yang jatuh, berbagi bekal atau alat tulis, menjenguk teman yang sakit, dan bersikap sopan kepada teman."
+      },
+      {
+        type: "essay",
+        q: "Mengapa kita harus mendengarkan pendapat teman saat bermusyawarah di kelas?",
+        ansText: "Agar musyawarah berjalan tertib, saling menghargai (sesuai sila ke-4), dan keputusan bersama dapat disepakati dengan baik."
+      },
+      {
+        type: "essay",
+        q: "Sebutkan 2 contoh aturan yang berlaku di rumah!",
+        ansText: "Contoh: Merapikan tempat tidur setelah bangun, berpamitan sebelum pergi, merapikan mainan setelah bermain, dan mencuci tangan sebelum makan."
+      },
+      {
+        type: "essay",
+        q: "Apa akibatnya jika seorang siswa tidak mematuhi aturan di sekolah?",
+        ansText: "Suasana belajar menjadi terganggu, bisa ketinggalan pelajaran, ditegur guru, dan merugikan diri sendiri maupun teman."
+      },
+      {
+        type: "essay",
+        q: "Sebutkan 2 contoh aturan yang harus dipatuhi di lingkungan sekitar (masyarakat)!",
+        ansText: "Contoh: Membuang sampah pada tempatnya, mengantre dengan tertib di tempat umum, menyeberang di zebra cross, dan menyapa tetangga dengan sopan."
+      },
+      {
+        type: "essay",
+        q: "Apa perbedaan antara hak dan kewajiban?",
+        ansText: "Hak adalah segala sesuatu yang harus kita terima/dapatkan, sedangkan kewajiban adalah segala sesuatu yang harus kita lakukan dengan penuh tanggung jawab."
+      },
+      {
+        type: "essay",
+        q: "Sebutkan 2 contoh hak anak di rumah dan 2 contoh kewajiban siswa di sekolah!",
+        ansText: "Hak anak di rumah: mendapat kasih sayang orang tua & makanan bergizi. Kewajiban siswa di sekolah: menaati tata tertib sekolah & mengerjakan tugas/piket kelas."
+      }
+    ];
+
+    const BINDO_QUESTIONS = [
+      // === I. PILIHAN GANDA (1-40) ===
+      {
+        part: "I. PILIHAN GANDA (Tap jawaban A, B, atau C yang paling benar!)",
+        topic: "Bab 1: Petunjuk Membuatku Bisa — Teks Petunjuk (Soal 1–11)",
+        type: "pg",
+        q: "Teks yang berisi langkah-langkah melakukan atau membuat sesuatu secara urut disebut teks ....",
+        opts: ["cerita dongeng", "petunjuk", "puisi"],
+        ans: 1,
+        exp: "Teks petunjuk menjelaskan langkah-langkah melakukan atau membuat sesuatu secara berurutan."
+      },
+      {
+        type: "pg",
+        q: "Bahasa yang digunakan dalam teks petunjuk sebaiknya ....",
+        opts: ["panjang dan membingungkan", "singkat, jelas, dan mudah dipahami", "tidak berurutan"],
+        ans: 1,
+        exp: "Teks petunjuk harus singkat, jelas, dan urut agar pembaca mudah mengikutinya."
+      },
+      {
+        type: "pg",
+        q: "Kalimat dalam teks petunjuk biasanya menggunakan kata perintah. Contoh kalimat petunjuk yang benar adalah ....",
+        opts: ["Cuci tanganmu menggunakan sabun!", "Kemarin aku pergi ke pasar.", "Wah, indah sekali bunga ini!"],
+        ans: 0,
+        exp: "'Cuci tanganmu menggunakan sabun!' adalah kalimat perintah yang biasa dipakai dalam teks petunjuk."
+      },
+      {
+        reading: {
+          title: "📖 Bacalah Teks Petunjuk berikut untuk menjawab soal nomor 4–7!",
+          body: "<p><strong>Cara Mencuci Tangan yang Benar:</strong></p><ol><li>Basahi kedua tangan dengan air bersih yang mengalir.</li><li>Tuangkan sabun secukupnya ke telapak tangan.</li><li>Gosok telapak tangan, punggung tangan, dan sela-sela jari selama 20 detik.</li><li>Bilas tangan dengan air bersih hingga tidak ada busa sabun.</li><li>Keringkan tangan menggunakan handuk bersih atau tisu.</li></ol>"
+        },
+        type: "pg",
+        q: "Judul teks petunjuk di atas adalah cara ....",
+        opts: ["menggosok gigi", "mencuci tangan yang benar", "mandi pagi"],
+        ans: 1,
+        exp: "Judul teks petunjuk tersebut adalah 'Cara Mencuci Tangan yang Benar'."
+      },
+      {
+        type: "pg",
+        q: "Langkah pertama dalam mencuci tangan yang benar adalah ....",
+        opts: ["mengeringkan tangan dengan tisu", "membasahi kedua tangan dengan air bersih mengalir", "menuangkan sabun ke tangan"],
+        ans: 1,
+        exp: "Pada nomor 1 tertulis: Basahi kedua tangan dengan air bersih yang mengalir."
+      },
+      {
+        type: "pg",
+        q: "Berapa lama kita harus menggosok tangan dengan sabun berdasarkan teks di atas?",
+        opts: ["5 detik", "20 detik", "1 jam"],
+        ans: 1,
+        exp: "Pada langkah ke-3 tertulis menggosok tangan selama 20 detik."
+      },
+      {
+        type: "pg",
+        q: "Alat yang digunakan pada langkah terakhir untuk mengeringkan tangan adalah ....",
+        opts: ["sabun cair", "air bersih", "handuk bersih atau tisu"],
+        ans: 2,
+        exp: "Pada langkah ke-5 tertulis: Keringkan tangan menggunakan handuk bersih atau tisu."
+      },
+      {
+        reading: {
+          title: "📖 Bacalah Teks Petunjuk berikut untuk menjawab soal nomor 8–10!",
+          body: "<p><strong>Cara Membuat Teh Manis Hangat:</strong></p><ol><li>Siapkan gelas, sendok, teh celup, gula pasir, dan air hangat.</li><li>Masukkan satu kantong teh celup ke dalam gelas.</li><li>Tuangkan air hangat ke dalam gelas hingga hampir penuh.</li><li>Tambahkan dua sendok gula pasir, lalu aduk hingga gula larut.</li><li>Angkat kantong teh celup, dan teh manis hangat siap diminum.</li></ol>"
+        },
+        type: "pg",
+        q: "Bahan yang TIDAK diperlukan untuk membuat teh manis hangat di atas adalah ....",
+        opts: ["gula pasir", "teh celup", "garam dapur"],
+        ans: 2,
+        exp: "Bahan yang diperlukan adalah teh celup, gula pasir, dan air hangat. Garam tidak diperlukan."
+      },
+      {
+        type: "pg",
+        q: "Apa yang dilakukan setelah menuangkan air hangat ke dalam gelas?",
+        opts: ["Menambahkan dua sendok gula pasir lalu mengaduknya", "Membuang gelasnya", "Memasukkan es batu"],
+        ans: 0,
+        exp: "Setelah langkah ke-3 (menuangkan air hangat), langkah ke-4 adalah menambahkan gula pasir dan mengaduknya."
+      },
+      {
+        type: "pg",
+        q: "Alat yang digunakan untuk mengaduk gula agar larut adalah ....",
+        opts: ["sendok", "piring", "pisau"],
+        ans: 0,
+        exp: "Sendok digunakan untuk mengaduk gula pasir hingga larut."
+      },
+      {
+        type: "pg",
+        q: "Perhatikan langkah acak menyiram tanaman berikut:\n(1) Siram tanah di sekitar akar tanaman secukupnya.\n(2) Isi penyiram tanaman (gembor) dengan air bersih.\n(3) Letakkan kembali gembor di tempatnya setelah selesai.\nUrutan petunjuk yang benar adalah ....",
+        opts: ["(1) - (2) - (3)", "(2) - (1) - (3)", "(3) - (2) - (1)"],
+        ans: 1,
+        exp: "Urutan yang tepat: isi gembor dengan air (2), siram tanaman (1), lalu simpan kembali gembor (3)."
+      },
+      {
+        topic: "Bab 2: Mengenali Fabel (Soal 12–17)",
+        type: "pg",
+        q: "Cerita dongeng yang tokoh-tokohnya adalah hewan yang dapat berbicara seperti manusia disebut ....",
+        opts: ["fabel", "berita", "pengumuman"],
+        ans: 0,
+        exp: "Fabel adalah cerita fiksi atau dongeng dengan tokoh hewan yang bertingkah laku seperti manusia."
+      },
+      {
+        type: "pg",
+        q: "Salah satu ciri utama cerita fabel adalah ....",
+        opts: ["berisi resep masakan", "tokohnya berupa hewan yang bisa berbicara", "berisi jadwal pelajaran"],
+        ans: 1,
+        exp: "Ciri khas fabel adalah tokoh-tokohnya merupakan hewan yang bisa berbicara dan berpikir seperti manusia."
+      },
+      {
+        type: "pg",
+        q: "Di bawah ini yang termasuk judul cerita fabel adalah ....",
+        opts: ["Kancil dan Buaya", "Cara Menanam Jagung", "Jadwal Piket Kelas 2D"],
+        ans: 0,
+        exp: "'Kancil dan Buaya' adalah fabel terkenal karena tokohnya hewan (Kancil dan Buaya)."
+      },
+      {
+        type: "pg",
+        q: "Selain menghibur, cerita fabel selalu mengandung ... yang bisa kita tiru dalam kehidupan sehari-hari.",
+        opts: ["pesan baik (amanat)", "daftar harga", "soal matematika"],
+        ans: 0,
+        exp: "Fabel selalu mengandung pesan moral atau amanat yang baik untuk pembaca."
+      },
+      {
+        type: "pg",
+        q: "Cerita fabel termasuk cerita fiksi. Artinya cerita fabel adalah cerita ....",
+        opts: ["kejadian nyata di koran", "khayalan atau rekaan penulis", "pelajaran berhitung"],
+        ans: 1,
+        exp: "Fiksi berarti cerita khayalan atau rekaan, karena di dunia nyata hewan tidak bisa berbicara."
+      },
+      {
+        type: "pg",
+        q: "Manakah di antara judul cerita berikut yang BUKAN termasuk fabel?",
+        opts: ["Semut dan Belalang", "Kelinci dan Kura-Kura", "Cara Membuat Layang-Layang"],
+        ans: 2,
+        exp: "'Cara Membuat Layang-Layang' adalah teks petunjuk, bukan fabel."
+      },
+      {
+        topic: "Bab 2: Mengenal Kata Sifat dan Kata Benda (Soal 18–25)",
+        type: "pg",
+        q: "Kata yang menerangkan keadaan, sifat, atau watak suatu benda maupun makhluk hidup disebut ....",
+        opts: ["kata benda", "kata sifat", "kata tanya"],
+        ans: 1,
+        exp: "Kata sifat adalah kata yang menerangkan sifat atau keadaan (misalnya: rajin, besar, manis, ramah)."
+      },
+      {
+        type: "pg",
+        q: "Kata yang menyatakan nama benda, orang, hewan, atau tempat disebut ....",
+        opts: ["kata benda", "kata sifat", "kata seru"],
+        ans: 0,
+        exp: "Kata benda adalah kata yang merujuk pada nama benda, manusia, hewan, tumbuhan, atau tempat."
+      },
+      {
+        type: "pg",
+        q: "Di bawah ini yang termasuk KATA SIFAT adalah ....",
+        opts: ["meja", "cerdik", "sepatu"],
+        ans: 1,
+        exp: "'Cerdik' adalah kata sifat. 'Meja' dan 'sepatu' adalah kata benda."
+      },
+      {
+        type: "pg",
+        q: "Di bawah ini yang termasuk KATA BENDA adalah ....",
+        opts: ["sombong", "manis", "buku"],
+        ans: 2,
+        exp: "'Buku' adalah kata benda. 'Sombong' dan 'manis' adalah kata sifat."
+      },
+      {
+        type: "pg",
+        q: "'Kancil adalah hewan yang cerdik.' Kata sifat pada kalimat tersebut adalah ....",
+        opts: ["Kancil", "hewan", "cerdik"],
+        ans: 2,
+        exp: "Kata 'cerdik' menerangkan sifat Kancil, sehingga termasuk kata sifat."
+      },
+      {
+        type: "pg",
+        q: "'Adik makan mangga yang sangat manis.' Kata benda pada kalimat tersebut adalah ....",
+        opts: ["mangga", "sangat", "manis"],
+        ans: 0,
+        exp: "'Mangga' (dan 'Adik') adalah kata benda, sedangkan 'manis' adalah kata sifat."
+      },
+      {
+        type: "pg",
+        q: "Kelompok kata yang semuanya merupakan KATA SIFAT adalah ....",
+        opts: ["besar, tinggi, ramah", "pensil, penghapus, tas", "sungai, pohon, kura-kura"],
+        ans: 0,
+        exp: "Besar, tinggi, dan ramah semuanya adalah kata sifat."
+      },
+      {
+        type: "pg",
+        q: "Kelompok kata yang semuanya merupakan KATA BENDA adalah ....",
+        opts: ["malas, jujur, sabar", "kursi, papan tulis, buku", "dingin, panas, pedas"],
+        ans: 1,
+        exp: "Kursi, papan tulis, dan buku semuanya adalah kata benda."
+      },
+      {
+        topic: "Bab 2: Sinonim dan Antonim (Soal 26–33)",
+        type: "pg",
+        q: "Kata yang memiliki arti sama atau mirip disebut ....",
+        opts: ["sinonim", "antonim", "fabel"],
+        ans: 0,
+        exp: "Sinonim adalah persamaan kata (kata yang artinya sama atau mirip)."
+      },
+      {
+        type: "pg",
+        q: "Kata yang memiliki arti berlawanan disebut ....",
+        opts: ["sinonim", "antonim", "amanat"],
+        ans: 1,
+        exp: "Antonim adalah lawan kata (kata yang maknanya berlawanan)."
+      },
+      {
+        type: "pg",
+        q: "Sinonim (persamaan kata) dari kata 'senang' adalah ....",
+        opts: ["sedih", "gembira", "marah"],
+        ans: 1,
+        exp: "Senang memiliki arti yang sama dengan gembira."
+      },
+      {
+        type: "pg",
+        q: "Sinonim dari kata 'pintar' adalah ....",
+        opts: ["pandai", "malas", "lambat"],
+        ans: 0,
+        exp: "Sinonim kata pintar adalah pandai atau cerdas."
+      },
+      {
+        type: "pg",
+        q: "Sinonim dari kata 'sombong' adalah ....",
+        opts: ["ramah", "angkuh", "sabar"],
+        ans: 1,
+        exp: "Sombong bersinonim dengan angkuh atau tinggi hati."
+      },
+      {
+        type: "pg",
+        q: "Antonim (lawan kata) dari kata 'rajin' adalah ....",
+        opts: ["giat", "malas", "pintar"],
+        ans: 1,
+        exp: "Lawan kata (antonim) dari rajin adalah malas."
+      },
+      {
+        type: "pg",
+        q: "Antonim dari kata 'cepat' adalah ....",
+        opts: ["kencang", "lambat", "tinggi"],
+        ans: 1,
+        exp: "Lawan kata dari cepat adalah lambat."
+      },
+      {
+        type: "pg",
+        q: "Antonim dari kata 'bersih' adalah ....",
+        opts: ["rapi", "kotor", "wangi"],
+        ans: 1,
+        exp: "Lawan kata dari bersih adalah kotor."
+      },
+      {
+        topic: "Bab 2: Unsur-Unsur Fabel (Soal 34–40)",
+        type: "pg",
+        q: "Pelaku atau hewan yang diceritakan di dalam sebuah fabel disebut ....",
+        opts: ["latar", "tokoh", "amanat"],
+        ans: 1,
+        exp: "Tokoh adalah pelaku yang berperan di dalam sebuah cerita."
+      },
+      {
+        type: "pg",
+        q: "Tempat dan waktu terjadinya peristiwa dalam cerita fabel disebut ....",
+        opts: ["latar", "watak", "judul"],
+        ans: 0,
+        exp: "Latar adalah keterangan tempat dan waktu terjadinya cerita (misal: di hutan, pagi hari)."
+      },
+      {
+        type: "pg",
+        q: "Pesan baik atau pelajaran yang dapat diambil dari cerita fabel disebut ....",
+        opts: ["tokoh", "latar", "amanat"],
+        ans: 2,
+        exp: "Amanat adalah pesan moral atau pelajaran baik yang disampaikan penulis lewat cerita."
+      },
+      {
+        reading: {
+          title: "📖 Bacalah Fabel Pendek berikut untuk menjawab soal nomor 37–38!",
+          body: "<p><strong>Kelinci dan Kura-Kura</strong><br/>Pada suatu pagi yang cerah di hutan, Kelinci menantang Kura-Kura lomba lari. Kelinci sangat sombong dan meremehkan Kura-Kura yang berjalan lambat. Saat lomba dimulai, Kelinci berlari sangat cepat lalu tertidur di bawah pohon karena merasa pasti menang. Sementara itu, Kura-Kura terus berjalan dengan sabar dan pantang menyerah hingga akhirnya Kura-Kura sampai di garis finis lebih dulu.</p>"
+        },
+        type: "pg",
+        q: "Bagaimana watak (sifat) Kura-Kura dalam cerita 'Kelinci dan Kura-Kura' di atas?",
+        opts: ["Sombong dan pemalas", "Sabar dan pantang menyerah", "Pemarah dan jahat"],
+        ans: 1,
+        exp: "Kura-Kura memiliki watak sabar dan pantang menyerah sehingga berhasil menang."
+      },
+      {
+        type: "pg",
+        q: "Di manakah latar tempat cerita 'Kelinci dan Kura-Kura' tersebut?",
+        opts: ["Di hutan", "Di pantai", "Di rumah"],
+        ans: 0,
+        exp: "Pada kalimat pertama disebutkan 'Pada suatu pagi yang cerah di hutan'."
+      },
+      {
+        reading: {
+          title: "📖 Bacalah Fabel Pendek berikut untuk menjawab soal nomor 39–40!",
+          body: "<p><strong>Semut dan Belalang</strong><br/>Sepanjang musim panas, Semut bekerja keras mengumpulkan makanan di sarangnya. Namun, Belalang hanya bermain musik dan bermalas-malasan di atas rumput. Ketika musim hujan tiba, Belalang kelaparan dan kedinginan karena tidak punya persediaan makanan. Semut yang baik hati akhirnya mau berbagi makanan dengan Belalang, dan Belalang pun berjanji akan rajin bekerja.</p>"
+        },
+        type: "pg",
+        q: "Watak Semut pada fabel di atas adalah ....",
+        opts: ["malas dan sombong", "rajin bekerja dan baik hati", "suka mengejek teman"],
+        ans: 1,
+        exp: "Semut rajin mengumpulkan makanan dan baik hati karena mau berbagi dengan Belalang."
+      },
+      {
+        type: "pg",
+        q: "Latar waktu yang disebutkan dalam fabel 'Semut dan Belalang' di atas adalah ....",
+        opts: ["musim panas dan musim hujan", "tengah malam", "hari Minggu"],
+        ans: 0,
+        exp: "Cerita menyebutkan latar waktu pada musim panas dan saat musim hujan tiba."
+      },
+
+      // === II. ESAI / URAIAN (41-50) ===
+      {
+        part: "II. ESAI / URAIAN (Tulis jawabanmu langsung pakai Pen Tablet atau Mode Ketik!)",
+        type: "essay",
+        q: "Apa yang dimaksud dengan teks petunjuk?",
+        ansText: "Teks petunjuk adalah teks yang berisi langkah-langkah melakukan atau membuat sesuatu secara urut dan jelas."
+      },
+      {
+        type: "essay",
+        q: "Tuliskan 3 langkah singkat cara menggosok gigi yang benar secara berurutan!",
+        ansText: "Contoh: 1) Oleskan pasta gigi pada sikat gigi, 2) Gosok seluruh bagian gigi dengan lembut, 3) Berkumur dengan air bersih lalu bersihkan sikat gigi."
+      },
+      {
+        type: "essay",
+        q: "Apa yang dimaksud dengan fabel? Sebutkan 2 contoh judul cerita fabel!",
+        ansText: "Fabel adalah cerita dongeng yang tokohnya hewan dan bisa berbicara seperti manusia. Contoh judul: Kancil dan Buaya, Semut dan Belalang, Kelinci dan Kura-Kura."
+      },
+      {
+        type: "essay",
+        q: "Tuliskan 3 contoh kata sifat dan 3 contoh kata benda!",
+        ansText: "Contoh kata sifat: rajin, cerdik, manis (atau besar, ramah, sabar). Contoh kata benda: buku, meja, pensil (atau tas, kancil, rumah)."
+      },
+      {
+        type: "essay",
+        q: "Perhatikan kalimat berikut: \"Kancil yang cerdik minum air di sungai.\"\nSebutkan kata sifat dan kata benda yang ada pada kalimat tersebut!",
+        ansText: "Kata sifat: cerdik. Kata benda: Kancil, air, sungai."
+      },
+      {
+        type: "essay",
+        q: "Tuliskan sinonim (persamaan kata) dari kata berikut:\na. senang = ....\nb. pintar = ....\nc. indah = ....",
+        ansText: "a. senang = gembira/bahagia, b. pintar = pandai/cerdas, c. indah = elok/cantik."
+      },
+      {
+        type: "essay",
+        q: "Tuliskan antonim (lawan kata) dari kata berikut:\na. rajin = ....\nb. cepat = ....\nc. sombong = ....",
+        ansText: "a. rajin × malas, b. cepat × lambat, c. sombong × rendah hati."
+      },
+      {
+        type: "essay",
+        q: "Sebutkan 3 unsur yang ada di dalam cerita fabel!",
+        ansText: "Tokoh (dan watak tokoh), latar (tempat dan waktu), serta amanat (pesan baik)."
+      },
+      {
+        type: "essay",
+        q: "Berdasarkan fabel \"Kelinci dan Kura-Kura\", mengapa Kura-Kura bisa memenangkan lomba lari melawan Kelinci?",
+        ansText: "Karena Kura-Kura terus berjalan dengan sabar dan pantang menyerah, sedangkan Kelinci sombong dan tertidur di tengah jalan."
+      },
+      {
+        type: "essay",
+        q: "Apa amanat (pesan baik) yang dapat kamu ambil dari fabel \"Semut dan Belalang\"?",
+        ansText: "Kita harus rajin berusaha/bekerja sejak awal (tidak bermalas-malasan) dan mau saling menolong sesama."
+      }
+    ];
+
+    let currentTab = "pkn";
+    let parentUnlocked = false;
+    let isGraded = false;
+    let state = {
+      name: "",
+      kelas: "2 SD (P2D)",
+      pg: {},
+      essayText: {},
+      essayMode: {},
+      drawings: {}
+    };
+    const canvasControllers = {};
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {}
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const pill = document.getElementById("saveStatus");
+        if (pill) {
+          pill.textContent = "💾 Tersimpan otomatis";
+        }
+      } catch (e) {}
+    }
+
+    function saveMeta() {
+      state.name = document.getElementById("studentName").value;
+      state.kelas = document.getElementById("studentClass").value;
+      persistState();
+    }
+
+    function renderList(containerId, pgKeyId, essayKeyId, questions, prefix) {
+      const container = document.getElementById(containerId);
+      const pgKeyGrid = document.getElementById(pgKeyId);
+      const essayKeyList = document.getElementById(essayKeyId);
+
+      let html = "";
+      let pgKeyHtml = "";
+      let essayKeyHtml = "";
+
+      questions.forEach((item, idx) => {
+        const num = idx + 1;
+        const qId = `${prefix}-${num}`;
+
+        if (item.part) html += `<div class="part-banner">${item.part}</div>`;
+        if (item.topic) html += `<div class="topic-divider">${item.topic}</div>`;
+        if (item.reading) {
+          html += `
+            <div class="reading-box">
+              <h4>${item.reading.title}</h4>
+              ${item.reading.body}
+            </div>
+          `;
+        }
+
+        const formattedQ = item.q.replace(/\n/g, "<br/>");
+        html += `<div class="q-card" id="card-${qId}">`;
+        html += `<p class="q-text"><span class="q-num">${num}</span> ${formattedQ}</p>`;
+
+        if (item.type === "pg") {
+          html += `<div class="options">`;
+          item.opts.forEach((opt, oIdx) => {
+            html += `
+              <label class="opt-label" id="lbl-${qId}-${oIdx}">
+                <input type="radio" name="${qId}" value="${oIdx}" onchange="selectAns('${qId}', ${oIdx})" />
+                <span class="opt-key">${LETTERS[oIdx]}.</span>
+                <span>${opt}</span>
+              </label>
+            `;
+          });
+          html += `</div>`;
+          html += `<div class="explain" id="exp-${qId}"><strong>Kunci: ${LETTERS[item.ans]}.</strong> ${item.exp}</div>`;
+          pgKeyHtml += `<div class="key-item">${num}. ${LETTERS[item.ans]}</div>`;
+        } else {
+          html += `
+            <div class="essay-tools no-print">
+              <div class="mode-switch">
+                <button type="button" class="mini-btn active" id="mode-pen-${qId}" onclick="setEssayMode('${qId}', 'pen')">✍️ Tulis Pen</button>
+                <button type="button" class="mini-btn" id="mode-type-${qId}" onclick="setEssayMode('${qId}', 'type')">⌨️ Ketik</button>
+              </div>
+              <div class="pen-controls" id="pencontrols-${qId}">
+                <button type="button" class="color-dot active" id="col-blue-${qId}" style="background:#1d4ed8;" title="Pena Biru" onclick="setPenColor('${qId}', '#1d4ed8', 'blue')"></button>
+                <button type="button" class="color-dot" id="col-black-${qId}" style="background:#0f172a;" title="Pena Hitam" onclick="setPenColor('${qId}', '#0f172a', 'black')"></button>
+                <button type="button" class="tool-chip" onclick="undoCanvas('${qId}')">↩️ Undo</button>
+                <button type="button" class="tool-chip" onclick="clearCanvas('${qId}')">🧹 Hapus</button>
+              </div>
+            </div>
+            <div class="canvas-wrap empty-canvas" id="cwrap-${qId}">
+              <canvas class="pen-canvas" id="canvas-${qId}"></canvas>
+              <span class="canvas-hint">Tulis pakai pen / jari di sini</span>
+            </div>
+            <textarea class="essay-input hidden" id="essay-${qId}" placeholder="Ketik jawabanmu di sini..." oninput="inputEssay('${qId}', this.value)"></textarea>
+            <div class="print-lines show-on-print" id="plines-${qId}">
+              <div class="print-line"></div>
+              <div class="print-line"></div>
+              <div class="print-line"></div>
+            </div>
+            <div class="explain" id="exp-${qId}"><strong>Contoh Jawaban Benar:</strong> ${item.ansText}</div>
+          `;
+          essayKeyHtml += `<li>${item.ansText}</li>`;
+        }
+
+        html += `</div>`;
+      });
+
+      container.innerHTML = html;
+      pgKeyGrid.innerHTML = pgKeyHtml;
+      essayKeyList.innerHTML = essayKeyHtml;
+    }
+
+    function initCanvases() {
+      const all = [
+        ...PKN_QUESTIONS.map((q, i) => ({ q, id: `pkn-${i + 1}` })),
+        ...BINDO_QUESTIONS.map((q, i) => ({ q, id: `bindo-${i + 1}` }))
+      ].filter(x => x.q.type === "essay");
+
+      all.forEach(({ id }) => {
+        const canvas = document.getElementById(`canvas-${id}`);
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const ctrl = {
+          canvas,
+          ctx,
+          drawing: false,
+          color: "#1d4ed8",
+          strokes: [],
+          currentStroke: null,
+          initialized: false
+        };
+        canvasControllers[id] = ctrl;
+
+        function resizeCanvas() {
+          const rect = canvas.getBoundingClientRect();
+          if (rect.width === 0) return;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.round(rect.width * dpr);
+          canvas.height = Math.round(rect.height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          redraw(ctrl);
+          if (!ctrl.initialized && state.drawings[id]) {
+            const img = new Image();
+            img.onload = () => {
+              ctx.drawImage(img, 0, 0, rect.width, rect.height);
+            };
+            img.src = state.drawings[id];
+            markCanvasHasDrawing(id, true);
+          }
+          ctrl.initialized = true;
+        }
+
+        function redraw(c) {
+          const rect = c.canvas.getBoundingClientRect();
+          c.ctx.clearRect(0, 0, rect.width, rect.height);
+          c.strokes.forEach(st => {
+            c.ctx.beginPath();
+            c.ctx.strokeStyle = st.color;
+            c.ctx.lineWidth = st.width;
+            st.pts.forEach((p, idx) => {
+              if (idx === 0) c.ctx.moveTo(p.x, p.y);
+              else c.ctx.lineTo(p.x, p.y);
+            });
+            c.ctx.stroke();
+          });
+        }
+
+        function getPos(e) {
+          const r = canvas.getBoundingClientRect();
+          return { x: e.clientX - r.left, y: e.clientY - r.top };
+        }
+
+        canvas.addEventListener("pointerdown", e => {
+          if (!ctrl.initialized) resizeCanvas();
+          canvas.setPointerCapture(e.pointerId);
+          ctrl.drawing = true;
+          const pt = getPos(e);
+          const width = e.pointerType === "pen" ? 2.4 : 2.8;
+          ctrl.currentStroke = { color: ctrl.color, width, pts: [pt] };
+          ctrl.strokes.push(ctrl.currentStroke);
+          ctx.beginPath();
+          ctx.strokeStyle = ctrl.color;
+          ctx.lineWidth = width;
+          ctx.moveTo(pt.x, pt.y);
+          ctx.lineTo(pt.x + 0.1, pt.y + 0.1);
+          ctx.stroke();
+        });
+
+        canvas.addEventListener("pointermove", e => {
+          if (!ctrl.drawing || !ctrl.currentStroke) return;
+          const pt = getPos(e);
+          ctrl.currentStroke.pts.push(pt);
+          ctx.lineTo(pt.x, pt.y);
+          ctx.stroke();
+        });
+
+        function finishStroke() {
+          if (!ctrl.drawing) return;
+          ctrl.drawing = false;
+          ctrl.currentStroke = null;
+          saveCanvasData(id);
+        }
+
+        canvas.addEventListener("pointerup", finishStroke);
+        canvas.addEventListener("pointercancel", finishStroke);
+
+        ctrl.resize = resizeCanvas;
+        ctrl.redraw = () => redraw(ctrl);
+        resizeCanvas();
+      });
+    }
+
+    function markCanvasHasDrawing(qId, has) {
+      const wrap = document.getElementById(`cwrap-${qId}`);
+      const plines = document.getElementById(`plines-${qId}`);
+      if (wrap) {
+        wrap.classList.toggle("has-drawing", has);
+        wrap.classList.toggle("empty-canvas", !has);
+      }
+      if (plines) {
+        plines.classList.toggle("show-on-print", !has);
+      }
+    }
+
+    function saveCanvasData(qId) {
+      const ctrl = canvasControllers[qId];
+      if (!ctrl) return;
+      state.drawings[qId] = ctrl.canvas.toDataURL("image/png");
+      markCanvasHasDrawing(qId, true);
+      persistState();
+      updateProgress();
+    }
+
+    function setPenColor(qId, hex, name) {
+      const ctrl = canvasControllers[qId];
+      if (ctrl) ctrl.color = hex;
+      document.getElementById(`col-blue-${qId}`).classList.toggle("active", name === "blue");
+      document.getElementById(`col-black-${qId}`).classList.toggle("active", name === "black");
+    }
+
+    function undoCanvas(qId) {
+      const ctrl = canvasControllers[qId];
+      if (!ctrl) return;
+      ctrl.strokes.pop();
+      ctrl.redraw();
+      if (ctrl.strokes.length === 0) {
+        delete state.drawings[qId];
+        markCanvasHasDrawing(qId, false);
+      } else {
+        state.drawings[qId] = ctrl.canvas.toDataURL("image/png");
+      }
+      persistState();
+      updateProgress();
+    }
+
+    function clearCanvas(qId) {
+      const ctrl = canvasControllers[qId];
+      if (!ctrl) return;
+      ctrl.strokes = [];
+      ctrl.redraw();
+      delete state.drawings[qId];
+      markCanvasHasDrawing(qId, false);
+      persistState();
+      updateProgress();
+    }
+
+    function setEssayMode(qId, mode) {
+      state.essayMode[qId] = mode;
+      const isPen = mode === "pen";
+      document.getElementById(`mode-pen-${qId}`).classList.toggle("active", isPen);
+      document.getElementById(`mode-type-${qId}`).classList.toggle("active", !isPen);
+      document.getElementById(`pencontrols-${qId}`).classList.toggle("hidden", !isPen);
+      document.getElementById(`cwrap-${qId}`).classList.toggle("hidden", !isPen);
+      document.getElementById(`essay-${qId}`).classList.toggle("hidden", isPen);
+      if (isPen && canvasControllers[qId]) {
+        setTimeout(() => canvasControllers[qId].resize(), 20);
+      }
+      persistState();
+    }
+
+    function selectAns(qId, optIdx) {
+      state.pg[qId] = optIdx;
+      for (let i = 0; i < 3; i++) {
+        const lbl = document.getElementById(`lbl-${qId}-${i}`);
+        if (lbl) {
+          lbl.classList.remove("selected", "correct", "wrong");
+          if (i === optIdx) lbl.classList.add("selected");
+        }
+      }
+      persistState();
+      updateProgress();
+    }
+
+    function inputEssay(qId, val) {
+      if (val.trim().length > 0) state.essayText[qId] = val;
+      else delete state.essayText[qId];
+      persistState();
+      updateProgress();
+    }
+
+    function restoreUI() {
+      document.getElementById("studentName").value = state.name || "";
+      document.getElementById("studentClass").value = state.kelas || "2 SD (P2D)";
+
+      Object.entries(state.pg || {}).forEach(([qId, optIdx]) => {
+        const radio = document.querySelector(`input[name="${qId}"][value="${optIdx}"]`);
+        if (radio) radio.checked = true;
+        const lbl = document.getElementById(`lbl-${qId}-${optIdx}`);
+        if (lbl) lbl.classList.add("selected");
+      });
+
+      Object.entries(state.essayText || {}).forEach(([qId, val]) => {
+        const ta = document.getElementById(`essay-${qId}`);
+        if (ta) ta.value = val;
+      });
+
+      Object.entries(state.essayMode || {}).forEach(([qId, mode]) => {
+        if (mode === "type") setEssayMode(qId, "type");
+      });
+    }
+
+    function getActiveRange() {
+      if (currentTab === "pkn") return [{ prefix: "pkn", list: PKN_QUESTIONS }];
+      if (currentTab === "bindo") return [{ prefix: "bindo", list: BINDO_QUESTIONS }];
+      return [
+        { prefix: "pkn", list: PKN_QUESTIONS },
+        { prefix: "bindo", list: BINDO_QUESTIONS }
+      ];
+    }
+
+    function isAnswered(qId, type) {
+      if (type === "pg") return state.pg[qId] !== undefined;
+      return Boolean((state.essayText[qId] && state.essayText[qId].trim()) || state.drawings[qId]);
+    }
+
+    function updateProgress() {
+      const groups = getActiveRange();
+      let total = 0;
+      let answered = 0;
+      groups.forEach(g => {
+        total += g.list.length;
+        g.list.forEach((item, i) => {
+          if (isAnswered(`${g.prefix}-${i + 1}`, item.type)) answered++;
+        });
+      });
+      const pct = total ? Math.round((answered / total) * 100) : 0;
+      document.getElementById("progressText").textContent = `Terjawab: ${answered} / ${total} soal (${pct}%)`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.getElementById("tab-pkn").classList.toggle("active", tab === "pkn");
+      document.getElementById("tab-bindo").classList.toggle("active", tab === "bindo");
+      document.getElementById("tab-all").classList.toggle("active", tab === "all");
+
+      document.getElementById("block-pkn").classList.toggle("hidden", tab === "bindo");
+      document.getElementById("block-bindo").classList.toggle("hidden", tab === "pkn");
+      document.getElementById("scoreBanner").classList.remove("show");
+      updateProgress();
+
+      // Resize newly visible canvases so stylus drawing works immediately
+      setTimeout(() => {
+        Object.values(canvasControllers).forEach(c => c.resize());
+      }, 30);
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function applyReviewVisibility() {
+      const groups = getActiveRange();
+      groups.forEach(g => {
+        g.list.forEach((item, idx) => {
+          const qId = `${g.prefix}-${idx + 1}`;
+          const exp = document.getElementById(`exp-${qId}`);
+          if (item.type === "pg") {
+            const picked = state.pg[qId];
+            for (let i = 0; i < 3; i++) {
+              const lbl = document.getElementById(`lbl-${qId}-${i}`);
+              lbl.classList.remove("selected", "correct", "wrong");
+              if (parentUnlocked && isGraded) {
+                if (i === item.ans) lbl.classList.add("correct");
+                else if (picked === i && picked !== item.ans) lbl.classList.add("wrong");
+              } else if (picked === i) {
+                lbl.classList.add("selected");
+              }
+            }
+          }
+          if (exp) exp.classList.toggle("show", parentUnlocked && isGraded);
+        });
+      });
+    }
+
+    function gradeQuiz() {
+      isGraded = true;
+      const groups = getActiveRange();
+      let totalPG = 0;
+      let correctPG = 0;
+      let totalEssay = 0;
+
+      groups.forEach(g => {
+        g.list.forEach((item, idx) => {
+          const qId = `${g.prefix}-${idx + 1}`;
+          if (item.type === "pg") {
+            totalPG++;
+            if (state.pg[qId] === item.ans) correctPG++;
+          } else {
+            totalEssay++;
+          }
+        });
+      });
+
+      const scorePG = Math.round((correctPG / totalPG) * 100);
+      let stars = "⭐⭐";
+      let praise = "Terus semangat berlatih ya! 💪";
+      if (scorePG >= 90) {
+        stars = "🌟🌟🌟🌟🌟";
+        praise = "Hebat sekali! Nilai Pilihan Gandanya sangat memuaskan! 🎉";
+      } else if (scorePG >= 75) {
+        stars = "⭐⭐⭐⭐";
+        praise = "Bagus sekali! Sedikit lagi sempurna! 👏";
+      } else if (scorePG >= 60) {
+        stars = "⭐⭐⭐";
+        praise = "Cukup baik! Ayo ulangi pelan-pelan biar makin mantap! 😊";
+      }
+
+      if (!parentUnlocked) {
+        praise += " (Minta Ayah/Ibu buka 🔒 Kunci Ortu untuk melihat pembahasan & koreksi esai.)";
+      }
+
+      document.getElementById("scoreStars").textContent = stars;
+      document.getElementById("scoreTitle").textContent = `Nilai Pilihan Ganda: ${scorePG} (Benar ${correctPG} dari ${totalPG} soal PG + ${totalEssay} Esai)`;
+      document.getElementById("scoreDesc").textContent = praise;
+      document.getElementById("scoreBanner").classList.add("show");
+      document.getElementById("printScore").value = `${scorePG} (PG)`;
+
+      applyReviewVisibility();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetQuiz() {
+      if (!confirm("Yakin mau mengulangi dan menghapus semua jawaban di tab ini?")) return;
+      isGraded = false;
+      const groups = getActiveRange();
+      groups.forEach(g => {
+        g.list.forEach((item, idx) => {
+          const qId = `${g.prefix}-${idx + 1}`;
+          if (item.type === "pg") {
+            delete state.pg[qId];
+            document.querySelectorAll(`input[name="${qId}"]`).forEach(el => (el.checked = false));
+            for (let i = 0; i < 3; i++) {
+              const lbl = document.getElementById(`lbl-${qId}-${i}`);
+              if (lbl) lbl.classList.remove("selected", "correct", "wrong");
+            }
+          } else {
+            delete state.essayText[qId];
+            const ta = document.getElementById(`essay-${qId}`);
+            if (ta) ta.value = "";
+            clearCanvas(qId);
+          }
+          const exp = document.getElementById(`exp-${qId}`);
+          if (exp) exp.classList.remove("show");
+        });
+      });
+      document.getElementById("scoreBanner").classList.remove("show");
+      document.getElementById("printScore").value = "";
+      persistState();
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function handleParentAccess() {
+      if (parentUnlocked) {
+        const sec = document.getElementById("keySection");
+        sec.classList.toggle("show");
+        if (sec.classList.contains("show")) sec.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      document.getElementById("pinInput").value = "";
+      document.getElementById("pinErr").textContent = "";
+      document.getElementById("pinModal").classList.add("show");
+      setTimeout(() => document.getElementById("pinInput").focus(), 50);
+    }
+
+    function closePinModal() {
+      document.getElementById("pinModal").classList.remove("show");
+    }
+
+    function verifyPin() {
+      const val = document.getElementById("pinInput").value.trim();
+      if (val === PARENT_PIN) {
+        parentUnlocked = true;
+        closePinModal();
+        const btn = document.getElementById("parentBtn");
+        btn.textContent = "🔓 Kunci Terbuka";
+        btn.classList.remove("btn-amber");
+        btn.classList.add("btn-unlocked");
+        document.getElementById("pdfKeyBtn").classList.remove("hidden");
+        document.getElementById("keySection").classList.add("show");
+        applyReviewVisibility();
+        document.getElementById("keySection").scrollIntoView({ behavior: "smooth" });
+      } else {
+        document.getElementById("pinErr").textContent = "PIN salah! Coba lagi ya.";
+        document.getElementById("pinInput").value = "";
+        document.getElementById("pinInput").focus();
+      }
+    }
+
+    function printPDF(withKeys) {
+      if (withKeys && !parentUnlocked) {
+        handleParentAccess();
+        return;
+      }
+      document.body.classList.remove("print-with-keys", "print-no-keys", "print-all");
+      document.body.classList.add(withKeys ? "print-with-keys" : "print-no-keys");
+      if (currentTab === "all") document.body.classList.add("print-all");
+      window.print();
+    }
+
+    // Boot
+    loadState();
+    renderList("pkn-list", "key-pkn-pg", "key-pkn-essay", PKN_QUESTIONS, "pkn");
+    renderList("bindo-list", "key-bindo-pg", "key-bindo-essay", BINDO_QUESTIONS, "bindo");
+    initCanvases();
+    restoreUI();
+    updateProgress();
+  </script>
+</body>
+</html>

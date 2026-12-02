@@ -103,6 +103,27 @@
       font-size: 14.5px;
       opacity: 0.95;
     }
+    .day-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .day-link {
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+    }
+    .day-link.active {
+      background: #1e293b;
+      border-color: #1e293b;
+      color: #fff;
+    }
 
     /* Student Identity Box */
     .student-box {
@@ -746,6 +767,10 @@
 </head>
 <body class="print-no-keys">
   <div class="container">
+    <div class="day-nav no-print">
+      <a class="day-link active" href="index.html">📅 Day 2 — PKN &amp; B. Indonesia</a>
+      <a class="day-link" href="day3.html">📅 Day 3 — IPS &amp; English</a>
+    </div>
     <header class="hero">
       <div class="hero-top">
         <span class="badge">Final Test P2D • Day 2 • Kelas 2 SD</span>

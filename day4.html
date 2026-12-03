@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Latihan Ujian Kelas 2 SD — Final Test P2D (Day 4)</title>
+  <style>
+    :root {
+      --bg: #f5f3ff;
+      --card: #ffffff;
+      --primary: #7c3aed;
+      --primary-dark: #6d28d9;
+      --accent: #f59e0b;
+      --accent-soft: #fef3c7;
+      --green: #16a34a;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --ok-bg: #dcfce7;
+      --ok-border: #16a34a;
+      --ok-text: #166534;
+      --bad-bg: #fee2e2;
+      --bad-border: #dc2626;
+      --bad-text: #991b1b;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', 'Nunito', system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(124, 58, 237, 0.14), transparent 32%),
+        radial-gradient(circle at 88% 15%, rgba(16, 185, 129, 0.15), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 18px 14px 70px;
+    }
+
+    .container { max-width: 920px; margin: 0 auto; }
+
+    .day-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .day-link {
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+    }
+    .day-link.active {
+      background: #1e293b;
+      border-color: #1e293b;
+      color: #fff;
+    }
+
+    /* Header Banner */
+    .hero {
+      background: linear-gradient(135deg, #7c3aed 0%, #6366f1 55%, #0ea5e9 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 24px 26px;
+      box-shadow: 0 12px 28px rgba(124, 58, 237, 0.22);
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "🔬";
+      position: absolute;
+      right: 22px;
+      top: 12px;
+      font-size: 52px;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge {
+      display: inline-block;
+      background: #fde047;
+      color: #1e293b;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    .save-pill {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .hero h1 { margin: 10px 0 6px; font-size: 25px; line-height: 1.25; }
+    .hero p { margin: 0; font-size: 14.5px; opacity: 0.95; }
+
+    /* Student Identity Box */
+    .student-box {
+      background: #fff;
+      border: 2px solid #ddd6fe;
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    .student-field {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .student-field input {
+      flex: 1;
+      border: none;
+      border-bottom: 2px dashed #c4b5fd;
+      padding: 5px 6px;
+      font-size: 15px;
+      font-family: inherit;
+      font-weight: 600;
+      color: var(--text);
+      background: transparent;
+      outline: none;
+    }
+    .student-field input:focus { border-bottom-color: var(--primary); }
+
+    /* Sticky Toolbar */
+    .toolbar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 2px solid #ddd6fe;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      position: sticky;
+      top: 8px;
+      z-index: 30;
+      box-shadow: 0 8px 22px rgba(124, 58, 237, 0.09);
+    }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 14px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--primary); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #7c3aed, #6366f1);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.28);
+    }
+
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary { background: #16a34a; color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: #1e293b; }
+    .btn-amber { background: #fbbf24; color: #1e293b; }
+    .btn-blue { background: var(--primary); color: #fff; }
+    .btn-unlocked { background: #0d9488; color: #fff; }
+
+    /* Progress Bar */
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fff;
+      border: 2px solid #ddd6fe;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #4c1d95;
+    }
+    .progress-wrap {
+      flex: 1;
+      min-width: 180px;
+      background: #e2e8f0;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #8b5cf6, #6366f1, #16a34a);
+      transition: width 0.25s ease;
+    }
+
+    /* Score Banner */
+    .score-banner {
+      display: none;
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border: 2.5px solid #f59e0b;
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.18);
+    }
+    .score-banner.show { display: block; }
+    .score-stars { font-size: 30px; letter-spacing: 4px; margin-bottom: 4px; }
+    .score-banner h2 { margin: 0 0 6px; font-size: 22px; color: #92400e; }
+    .score-banner p { margin: 0; font-size: 14.5px; color: #78350f; font-weight: 600; }
+
+    /* Section Header */
+    .subject-header {
+      background: #fff;
+      border-left: 7px solid var(--accent);
+      border-radius: 14px;
+      padding: 15px 18px;
+      margin: 18px 0 14px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+    }
+    .subject-header h2 { margin: 0 0 4px; font-size: 19px; color: var(--primary-dark); }
+    .subject-header p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    .part-banner {
+      background: linear-gradient(90deg, #ede9fe, #e0e7ff);
+      color: #4c1d95;
+      border: 2px solid #c4b5fd;
+      border-radius: 12px;
+      padding: 11px 16px;
+      margin: 18px 0 12px;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .topic-divider {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #92400e;
+      border: 1.5px solid #fcd34d;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin: 12px 0 10px;
+    }
+
+    /* Reading & Diagram Box */
+    .reading-box {
+      background: #fffbeb;
+      border: 2px dashed #f59e0b;
+      border-radius: 14px;
+      padding: 15px 18px;
+      margin: 10px 0 14px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .reading-box h4 { margin: 0 0 8px; font-size: 15.5px; color: #b45309; }
+    .svg-wrap { display: flex; justify-content: center; margin-top: 8px; }
+    .svg-wrap svg {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--card);
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03);
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .q-text { font-size: 16px; font-weight: 700; margin: 0 0 12px; color: var(--text); }
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 28px;
+      padding: 0 6px;
+      margin-right: 6px;
+      border-radius: 8px;
+      background: #ede9fe;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .options { display: grid; gap: 9px; }
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 15.5px;
+      background: #f8fafc;
+      transition: all 0.12s ease;
+    }
+    .opt-label:hover { border-color: #c4b5fd; background: #f5f3ff; }
+    .opt-label input[type="radio"] { accent-color: var(--primary); transform: scale(1.25); cursor: pointer; }
+    .opt-key { font-weight: 800; color: var(--primary-dark); min-width: 22px; }
+    .opt-label.selected { border-color: var(--primary); background: #ede9fe; font-weight: 600; }
+    .opt-label.correct { border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok-text); font-weight: 700; }
+    .opt-label.wrong { border-color: var(--bad-border); background: var(--bad-bg); color: var(--bad-text); }
+
+    /* Essay Pen Canvas & Typing Mode */
+    .essay-tools {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: #e2e8f0;
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .mini-btn {
+      border: none;
+      background: transparent;
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .mini-btn.active { background: #fff; color: var(--primary-dark); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1); }
+    .pen-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .color-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2.5px solid #fff;
+      box-shadow: 0 0 0 1.5px #94a3b8;
+      cursor: pointer;
+    }
+    .color-dot.active { box-shadow: 0 0 0 2.5px var(--primary); transform: scale(1.1); }
+    .tool-chip {
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .tool-chip:active { background: #f1f5f9; }
+
+    .canvas-wrap {
+      position: relative;
+      border: 2px solid #c4b5fd;
+      border-radius: 12px;
+      overflow: hidden;
+      background: repeating-linear-gradient(
+        to bottom,
+        #ffffff 0px,
+        #ffffff 35px,
+        #ede9fe 35px,
+        #ede9fe 37px
+      );
+    }
+    .pen-canvas { display: block; width: 100%; height: 152px; touch-action: none; cursor: crosshair; }
+    .canvas-hint {
+      position: absolute;
+      bottom: 6px;
+      right: 10px;
+      font-size: 11px;
+      color: #94a3b8;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .essay-input {
+      width: 100%;
+      min-height: 90px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 15.5px;
+      color: var(--text);
+      background: #f8fafc;
+      resize: vertical;
+      outline: none;
+    }
+    .essay-input:focus { border-color: var(--primary); background: #fff; }
+
+    .print-lines { display: none; }
+    .print-line { border-bottom: 1px dashed #64748b; height: 26px; width: 100%; }
+
+    .explain {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: #f0fdf4;
+      border-left: 4px solid #16a34a;
+      font-size: 14px;
+      color: #166534;
+    }
+    .explain.show { display: block; }
+
+    /* Answer Key Section (Parent Only) */
+    .key-section {
+      display: none;
+      background: #fff;
+      border: 2px solid #c4b5fd;
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 24px;
+    }
+    .key-section.show { display: block; }
+    .key-section h3 { margin: 0 0 10px; color: #5b21b6; font-size: 17px; }
+    .key-section h4 { margin: 14px 0 8px; color: #334155; font-size: 14.5px; }
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+      gap: 6px;
+      font-size: 13.5px;
+    }
+    .key-item {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 8px;
+      padding: 5px 8px;
+      text-align: center;
+      font-weight: 800;
+      color: #4c1d95;
+    }
+    .essay-key-list { margin: 0; padding-left: 22px; font-size: 14px; }
+    .essay-key-list li { margin-bottom: 6px; line-height: 1.45; }
+
+    /* PIN Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 24px;
+      width: 100%;
+      max-width: 360px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+      text-align: center;
+    }
+    .modal-card h3 { margin: 0 0 6px; font-size: 19px; color: var(--primary-dark); }
+    .modal-card p { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); }
+    .pin-input {
+      width: 100%;
+      padding: 12px;
+      font-size: 20px;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 6px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      outline: none;
+      margin-bottom: 10px;
+    }
+    .pin-input:focus { border-color: var(--primary); }
+    .pin-err { color: #dc2626; font-size: 13px; font-weight: 700; min-height: 18px; margin-bottom: 10px; }
+    .modal-actions { display: flex; gap: 8px; justify-content: center; }
+
+    .hidden { display: none !important; }
+
+    /* Print Styles */
+    @media print {
+      body { background: #fff !important; padding: 0; font-size: 11.5pt; }
+      .container { max-width: 100%; }
+      .toolbar, .status-bar, .score-banner, .no-print, .essay-tools, .canvas-hint, .modal-backdrop {
+        display: none !important;
+      }
+      .hero {
+        background: #fff !important;
+        color: #000 !important;
+        border: 2px solid #1e293b;
+        box-shadow: none;
+        padding: 12px 16px;
+        margin-bottom: 10px;
+      }
+      .hero::after { display: none; }
+      .badge, .save-pill { background: #e2e8f0 !important; color: #000 !important; border: none; }
+      .student-box { border: 1.5px solid #334155; box-shadow: none; padding: 9px 14px; margin-bottom: 10px; }
+      .subject-header { border: 1.5px solid #334155; border-left: 6px solid #1e293b; box-shadow: none; margin: 10px 0 8px; }
+      .subject-header h2 { color: #000; }
+      .part-banner { background: #f1f5f9 !important; color: #000 !important; border: 1.5px solid #334155; }
+      .topic-divider { background: #f1f5f9 !important; color: #000 !important; border: 1px solid #64748b; }
+      .reading-box { background: #f8fafc !important; border: 1.5px solid #64748b; }
+      .reading-box h4 { color: #000; }
+      .q-card { border: 1px solid #94a3b8; box-shadow: none; padding: 9px 13px; margin-bottom: 8px; border-radius: 8px; }
+      .q-num { background: transparent; color: #000; padding: 0; min-width: auto; }
+      .opt-label { border: none; background: transparent !important; padding: 2px 4px; color: #000 !important; }
+      .opt-label input[type="radio"] { display: none; }
+      .opt-key { color: #000 !important; }
+      .essay-input { display: none !important; }
+      .canvas-wrap.empty-canvas { display: none !important; }
+      .canvas-wrap.has-drawing { border: 1px solid #94a3b8; display: block !important; }
+      .print-lines.show-on-print { display: block !important; margin-top: 4px; }
+      .explain { display: none !important; }
+
+      body.print-with-keys .key-section {
+        display: block !important;
+        page-break-before: always;
+        break-before: page;
+        border: 1.5px solid #334155;
+      }
+      body.print-no-keys .key-section { display: none !important; }
+      body.print-all .subject-block { display: block !important; }
+      body.print-all #block-sci { page-break-before: always; break-before: page; }
+    }
+  </style>
+</head>
+<body class="print-no-keys">
+  <div class="container">
+    <div class="day-nav no-print">
+      <a class="day-link" href="index.html">📅 Day 2 — PKN &amp; B. Indonesia</a>
+      <a class="day-link" href="day3.html">📅 Day 3 — IPS &amp; English</a>
+      <a class="day-link active" href="day4.html">📅 Day 4 — IPA &amp; Science</a>
+    </div>
+
+    <header class="hero">
+      <div class="hero-top">
+        <span class="badge">Final Test P2D • Day 4 • Kelas 2 SD</span>
+        <span class="save-pill" id="saveStatus">💾 Auto-Save Aktif</span>
+      </div>
+      <h1>Latihan Soal Ujian Kelas 2 SD — Day 4 🔬</h1>
+      <p>IPA (50 Soal) &amp; Science (50 Soal) — Pilihan Ganda tinggal tap, Esai bisa langsung tulis pakai Pen Tablet!</p>
+    </header>
+
+    <section class="student-box">
+      <div class="student-field">Nama: <input type="text" id="studentName" placeholder="Tulis nama di sini..." oninput="saveMeta()" /></div>
+      <div class="student-field">Kelas: <input type="text" id="studentClass" value="2 SD (P2D)" oninput="saveMeta()" /></div>
+      <div class="student-field">Nilai: <input type="text" id="printScore" placeholder="________" readonly /></div>
+    </section>
+
+    <nav class="toolbar no-print">
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-ipa" onclick="switchTab('ipa')">🌿 IPA (50)</button>
+        <button class="tab-btn" id="tab-sci" onclick="switchTab('sci')">🔬 Science (50)</button>
+        <button class="tab-btn" id="tab-all" onclick="switchTab('all')">📚 Semua (100)</button>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="gradeQuiz()">✅ Cek Nilai</button>
+        <button class="btn btn-secondary" onclick="resetQuiz()">🔄 Ulangi</button>
+        <button class="btn btn-amber" id="parentBtn" onclick="handleParentAccess()">🔒 Kunci Ortu</button>
+        <button class="btn btn-blue" onclick="printPDF(false)">🖨️ PDF Soal</button>
+        <button class="btn btn-secondary hidden" id="pdfKeyBtn" onclick="printPDF(true)">🖨️ PDF + Kunci</button>
+      </div>
+    </nav>
+
+    <div class="status-bar no-print">
+      <span id="progressText">Terjawab: 0 / 50 soal</span>
+      <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <div class="score-banner no-print" id="scoreBanner">
+      <div class="score-stars" id="scoreStars">⭐⭐⭐</div>
+      <h2 id="scoreTitle">Nilai Pilihan Ganda: 0</h2>
+      <p id="scoreDesc">Ayo semangat belajar!</p>
+    </div>
+
+    <!-- IPA SECTION -->
+    <main id="block-ipa" class="subject-block">
+      <div class="subject-header">
+        <h2>🌿 BAGIAN A — IPA / IPAS (50 SOAL)</h2>
+        <p>40 Pilihan Ganda (No. 1–40) + 10 Esai (No. 41–50) • Lingkungan Alam &amp; Buatan, Pancaindra, Wujud Benda &amp; Perubahannya</p>
+      </div>
+      <div id="ipa-list"></div>
+    </main>
+
+    <!-- SCIENCE SECTION -->
+    <main id="block-sci" class="subject-block hidden">
+      <div class="subject-header">
+        <h2>🔬 BAGIAN B — SCIENCE (50 SOAL)</h2>
+        <p>40 Multiple Choice (No. 1–40) + 10 Essay (No. 41–50) • Materials, Food Pyramid, Healthy Lifestyle, Teeth, Habitat &amp; Life Cycle</p>
+      </div>
+      <div id="sci-list"></div>
+    </main>
+
+    <!-- ANSWER KEY SECTION (LOCKED BEHIND PARENT PIN) -->
+    <section id="keySection" class="key-section">
+      <h3>🔑 Kunci Jawaban — IPA / IPAS (50 Soal)</h3>
+      <h4>I. Pilihan Ganda (No. 1–40)</h4>
+      <div class="key-grid" id="key-ipa-pg"></div>
+      <h4>II. Esai / Uraian (No. 41–50)</h4>
+      <ol class="essay-key-list" id="key-ipa-essay" start="41"></ol>
+
+      <h3 style="margin-top:22px;">🔑 Answer Key — Science (50 Soal)</h3>
+      <h4>I. Multiple Choice (No. 1–40)</h4>
+      <div class="key-grid" id="key-sci-pg"></div>
+      <h4>II. Essay (No. 41–50)</h4>
+      <ol class="essay-key-list" id="key-sci-essay" start="41"></ol>
+    </section>
+  </div>
+
+  <!-- PIN MODAL -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal-card">
+      <h3>🔒 Mode Orang Tua</h3>
+      <p>Masukkan PIN Orang Tua untuk membuka Kunci Jawaban &amp; Pembahasan.</p>
+      <input type="password" inputmode="numeric" maxlength="6" class="pin-input" id="pinInput" placeholder="••••" onkeydown="if(event.key==='Enter') verifyPin()" />
+      <div class="pin-err" id="pinErr"></div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closePinModal()">Batal</button>
+        <button class="btn btn-blue" onclick="verifyPin()">Buka Kunci</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PARENT_PIN = "0707";
+    const STORAGE_KEY = "latihan_p2d_day4_v1";
+    const LETTERS = ["A", "B", "C"];
+
+    const FOOD_PYRAMID_SVG = `
+      <div class="svg-wrap">
+        <svg viewBox="0 0 520 220" width="500" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+          <rect width="520" height="220" fill="#f8fafc"/>
+          <!-- Level 4 (Top - Eat Least) -->
+          <polygon points="260,16 205,62 315,62" fill="#fecaca" stroke="#dc2626" stroke-width="2"/>
+          <text x="260" y="51" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">🍬 Fats &amp; Sweets</text>
+          <text x="415" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">Eat Least (Sedikit)</text>
+
+          <!-- Level 3 (Proteins & Dairy) -->
+          <polygon points="205,64 315,64 365,110 155,110" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="260" y="92" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">🥛🐟🥚 Milk, Meat, Fish &amp; Eggs</text>
+          <text x="445" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">Moderate</text>
+
+          <!-- Level 2 (Fruits & Vegetables) -->
+          <polygon points="155,112 365,112 415,158 105,158" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="260" y="140" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">🥦🍎🥕 Fruits &amp; Vegetables</text>
+          <text x="462" y="140" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">Eat More</text>
+
+          <!-- Level 1 (Base - Grains / Carbs) -->
+          <polygon points="105,160 415,160 465,204 55,204" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="260" y="187" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e">🍚🍞🍝 Rice, Bread, Noodles &amp; Grains (Eat Most)</text>
+        </svg>
+      </div>
+    `;
+
+    const LIFECYCLE_SVG = `
+      <div class="svg-wrap">
+        <svg viewBox="0 0 540 135" width="520" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+          <rect width="540" height="135" fill="#f8fafc"/>
+          <!-- Stage 1 -->
+          <rect x="16" y="30" width="105" height="72" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="68" y="60" text-anchor="middle" font-size="20">🥚</text>
+          <text x="68" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">1. Egg</text>
+          <text x="134" y="70" text-anchor="middle" font-size="18" font-weight="800" fill="#64748b">→</text>
+
+          <!-- Stage 2 -->
+          <rect x="148" y="30" width="105" height="72" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="200" y="60" text-anchor="middle" font-size="20">🐛</text>
+          <text x="200" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">2. Caterpillar</text>
+          <text x="266" y="70" text-anchor="middle" font-size="18" font-weight="800" fill="#64748b">→</text>
+
+          <!-- Stage 3 -->
+          <rect x="280" y="30" width="105" height="72" rx="12" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+          <text x="332" y="60" text-anchor="middle" font-size="20">🫛</text>
+          <text x="332" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="#3730a3">3. Pupa</text>
+          <text x="398" y="70" text-anchor="middle" font-size="18" font-weight="800" fill="#64748b">→</text>
+
+          <!-- Stage 4 -->
+          <rect x="412" y="30" width="112" height="72" rx="12" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+          <text x="468" y="60" text-anchor="middle" font-size="20">🦋</text>
+          <text x="468" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="#9d174d">4. Butterfly</text>
+        </svg>
+      </div>
+    `;
+
+    const IPA_QUESTIONS = [
+      // === I. PILIHAN GANDA (1-40) ===
+      // 1. Spekta IPAS 6: Lingkungan Alam dan Lingkungan Buatan (1-13)
+      {
+        part: "I. PILIHAN GANDA (Tap jawaban A, B, atau C yang paling benar!)",
+        topic: "1. Spekta IPAS 6 — Lingkungan Alam & Lingkungan Buatan (Soal 1–13)",
+        type: "pg",
+        q: "Lingkungan yang terbentuk secara alami tanpa campur tangan manusia disebut ....",
+        opts: ["lingkungan alam", "lingkungan buatan", "lingkungan sekolah"],
+        ans: 0,
+        exp: "Lingkungan alam terbentuk secara alami sebagai ciptaan Tuhan."
+      },
+      {
+        type: "pg",
+        q: "Lingkungan yang sengaja dibuat oleh manusia untuk memenuhi kebutuhan hidupnya disebut ....",
+        opts: ["lingkungan alam", "lingkungan buatan", "hutan lindung"],
+        ans: 1,
+        exp: "Lingkungan buatan dibuat oleh manusia, misalnya sawah, waduk, taman, dan jembatan."
+      },
+      {
+        type: "pg",
+        q: "Berikut ini yang merupakan contoh LINGKUNGAN ALAM adalah ....",
+        opts: ["gunung, laut, dan sungai", "sawah, jembatan, dan gedung", "jalan raya, taman kota, dan kolam renang"],
+        ans: 0,
+        exp: "Gunung, laut, dan sungai terbentuk secara alami (lingkungan alam)."
+      },
+      {
+        type: "pg",
+        q: "Berikut ini yang merupakan contoh LINGKUNGAN BUATAN adalah ....",
+        opts: ["hutan, danau, dan pantai", "waduk, sawah, dan jalan raya", "lembah, laut, dan gunung"],
+        ans: 1,
+        exp: "Waduk, sawah, dan jalan raya dibuat oleh manusia (lingkungan buatan)."
+      },
+      {
+        type: "pg",
+        q: "Petani membuat sawah untuk menanam padi. Sawah termasuk lingkungan ....",
+        opts: ["alam", "buatan", "liar"],
+        ans: 1,
+        exp: "Sawah dibuat dan diolah oleh manusia, sehingga termasuk lingkungan buatan."
+      },
+      {
+        type: "pg",
+        q: "Waduk atau bendungan dibuat oleh manusia untuk ....",
+        opts: ["menampung air, mengairi sawah, dan pembangkit listrik", "tempat membuang sampah", "tempat menebang pohon"],
+        ans: 0,
+        exp: "Waduk bermanfaat untuk menampung air, irigasi sawah, dan PLTA."
+      },
+      {
+        type: "pg",
+        q: "Hutan merupakan lingkungan alam yang sangat penting karena pohon-pohon di hutan menghasilkan ... untuk bernapas.",
+        opts: ["asap kendaraan", "oksigen (udara bersih)", "sampah plastik"],
+        ans: 1,
+        exp: "Hutan menghasilkan oksigen dan mencegah banjir serta tanah longsor."
+      },
+      {
+        type: "pg",
+        q: "Pantai adalah batas antara daratan dan lautan. Pantai termasuk lingkungan ....",
+        opts: ["alam", "buatan", "tertutup"],
+        ans: 0,
+        exp: "Pantai terbentuk secara alami, sehingga termasuk lingkungan alam."
+      },
+      {
+        type: "pg",
+        q: "Jembatan dibangun oleh manusia agar orang dan kendaraan bisa ....",
+        opts: ["menyeberangi sungai atau jurang dengan aman", "memancing ikan di tengah jalan", "tidur di jalan raya"],
+        ans: 0,
+        exp: "Jembatan adalah lingkungan buatan yang memudahkan penyeberangan di atas sungai atau jalan."
+      },
+      {
+        type: "pg",
+        q: "Jika kita membuang sampah ke sungai, akibat yang akan terjadi adalah ....",
+        opts: ["air sungai menjadi jernih", "sungai tersumbat dan bisa menyebabkan banjir", "ikan di sungai semakin sehat"],
+        ans: 1,
+        exp: "Membuang sampah ke sungai membuat air tercemar, tersumbat, dan memicu banjir."
+      },
+      {
+        type: "pg",
+        q: "Cara menjaga kelestarian lingkungan alam seperti hutan adalah ....",
+        opts: ["menebang semua pohon sembarangan", "melakukan reboisasi (menanam kembali pohon)", "membakar hutan"],
+        ans: 1,
+        exp: "Reboisasi (penanaman kembali hutan yang gundul) menjaga kelestarian alam."
+      },
+      {
+        type: "pg",
+        q: "Taman bermain di lingkungan rumah termasuk lingkungan buatan. Cara menjaganya adalah ....",
+        opts: ["memetik semua bunga dan mencoret bangku", "membuang sampah pada tempatnya dan tidak merusak tanaman", "membiarkan rumput penuh sampah"],
+        ans: 1,
+        exp: "Menjaga kebersihan dan tidak merusak fasilitas membuat taman tetap indah dan nyaman."
+      },
+      {
+        type: "pg",
+        q: "Di bawah ini pasangan lingkungan alam dan buatan yang TEPAT adalah ....",
+        opts: ["Alam: Sungai — Buatan: Waduk", "Alam: Sawah — Buatan: Gunung", "Alam: Jalan raya — Buatan: Laut"],
+        ans: 0,
+        exp: "Sungai adalah lingkungan alam, sedangkan waduk adalah lingkungan buatan."
+      },
+
+      // 2. Spekta IPAS 1: Pancaindra (14-26)
+      {
+        topic: "2. Spekta IPAS 1 — Pancaindra (Soal 14–26)",
+        type: "pg",
+        q: "Manusia memiliki lima alat indra yang disebut ....",
+        opts: ["pancaindra", "pancasila", "panca warna"],
+        ans: 0,
+        exp: "Lima alat indra manusia disebut pancaindra (mata, telinga, hidung, lidah, kulit)."
+      },
+      {
+        type: "pg",
+        q: "Alat indra yang berfungsi untuk melihat warna, bentuk, dan keindahan sekitar adalah ....",
+        opts: ["telinga", "mata", "hidung"],
+        ans: 1,
+        exp: "Mata adalah indra penglihatan."
+      },
+      {
+        type: "pg",
+        q: "Alat indra yang digunakan untuk mendengar suara musik dan penjelasan guru adalah ....",
+        opts: ["telinga", "lidah", "kulit"],
+        ans: 0,
+        exp: "Telinga adalah indra pendengaran."
+      },
+      {
+        type: "pg",
+        q: "Ibu memasak sup yang harum di dapur. Kita dapat mencium aroma masakan menggunakan ....",
+        opts: ["mata", "hidung", "kulit"],
+        ans: 1,
+        exp: "Hidung adalah indra penciuman (pembau)."
+      },
+      {
+        type: "pg",
+        q: "Indra pengecap pada manusia adalah ....",
+        opts: ["gigi", "lidah", "bibir"],
+        ans: 1,
+        exp: "Lidah adalah indra pengecap untuk merasakan manis, asin, asam, dan pahit."
+      },
+      {
+        type: "pg",
+        q: "Gula terasa manis, garam terasa asin, dan jeruk nipis terasa asam. Kita mengetahui rasa tersebut dengan ....",
+        opts: ["lidah", "hidung", "telinga"],
+        ans: 0,
+        exp: "Lidah berfungsi mengecap berbagai rasa makanan dan minuman."
+      },
+      {
+        type: "pg",
+        q: "Saat menyentuh bulu kucing yang halus atau es batu yang dingin, indra yang bekerja adalah ....",
+        opts: ["mata", "kulit", "telinga"],
+        ans: 1,
+        exp: "Kulit adalah indra peraba untuk merasakan halus, kasar, panas, dan dingin."
+      },
+      {
+        type: "pg",
+        q: "Cara merawat kesehatan MATA yang benar adalah ....",
+        opts: ["membaca buku sambil tiduran di tempat gelap", "membaca di tempat terang dan tidak terlalu dekat dengan layar", "menonton TV dari jarak 20 cm"],
+        ans: 1,
+        exp: "Membaca di tempat terang dengan jarak cukup menjaga mata tetap sehat."
+      },
+      {
+        type: "pg",
+        q: "Agar TELINGA tetap sehat, kita sebaiknya ....",
+        opts: ["mendengarkan suara musik terlalu keras", "membersihkan telinga secara lembut dan menghindari suara terlalu keras", "memasukkan benda tajam ke dalam telinga"],
+        ans: 1,
+        exp: "Suara terlalu keras dan benda tajam dapat merusak gendang telinga."
+      },
+      {
+        type: "pg",
+        q: "Saat menyapu jalan yang berdebu, kita memakai masker untuk melindungi indra ....",
+        opts: ["penciuman (hidung)", "pendengaran (telinga)", "penglihatan (mata)"],
+        ans: 0,
+        exp: "Masker melindungi hidung dan saluran pernapasan dari debu."
+      },
+      {
+        type: "pg",
+        q: "Cara menjaga kebersihan KULIT agar tidak gatal atau terkena penyakit kulit adalah ....",
+        opts: ["jarang mandi", "mandi secara teratur menggunakan sabun dua kali sehari", "bermain lumpur lalu langsung tidur"],
+        ans: 1,
+        exp: "Mandi teratur dengan sabun menjaga kulit tetap bersih dan sehat."
+      },
+      {
+        type: "pg",
+        q: "Makanan yang terlalu panas atau terlalu pedas sebaiknya tidak langsung dimakan karena dapat melukai ....",
+        opts: ["lidah", "telinga", "rambut"],
+        ans: 0,
+        exp: "Makanan terlalu panas bisa melukai permukaan lidah."
+      },
+      {
+        type: "pg",
+        q: "Makanan yang banyak mengandung vitamin A untuk menjaga kesehatan mata adalah ....",
+        opts: ["wortel", "permen", "kerupuk"],
+        ans: 0,
+        exp: "Wortel kaya vitamin A yang sangat baik untuk kesehatan mata."
+      },
+
+      // 3. Spekta IPAS 3: Wujud Benda dan Perubahannya (27-40)
+      {
+        topic: "3. Spekta IPAS 3 — Wujud Benda & Perubahannya (Soal 27–40)",
+        type: "pg",
+        q: "Berdasarkan wujudnya, benda dibedakan menjadi tiga, yaitu ....",
+        opts: ["padat, cair, dan gas", "besar, sedang, dan kecil", "keras, halus, dan manis"],
+        ans: 0,
+        exp: "Tiga wujud benda adalah benda padat, benda cair, dan benda gas."
+      },
+      {
+        type: "pg",
+        q: "Benda yang bentuk dan ukurannya TETAP meskipun dipindahkan ke wadah berbeda disebut benda ....",
+        opts: ["padat", "cair", "gas"],
+        ans: 0,
+        exp: "Benda padat memiliki bentuk dan volume yang tetap (misal: pensil, buku, batu)."
+      },
+      {
+        type: "pg",
+        q: "Contoh benda PADAT di bawah ini adalah ....",
+        opts: ["air, sirup, dan minyak", "meja, kursi, dan pensil", "udara, angin, dan uap air"],
+        ans: 1,
+        exp: "Meja, kursi, dan pensil adalah benda padat."
+      },
+      {
+        type: "pg",
+        q: "Air yang dituangkan ke dalam gelas bentuknya seperti gelas, dan jika dituang ke botol bentuknya seperti botol. Hal ini menunjukkan sifat benda ....",
+        opts: ["padat", "cair", "gas"],
+        ans: 1,
+        exp: "Benda cair selalu berubah bentuk mengikuti wadahnya."
+      },
+      {
+        type: "pg",
+        q: "Contoh benda CAIR adalah ....",
+        opts: ["susu, kecap, dan air minum", "penghapus dan penggaris", "asap dan udara dalam balon"],
+        ans: 0,
+        exp: "Susu, kecap, dan air minum termasuk benda cair."
+      },
+      {
+        type: "pg",
+        q: "Udara di dalam balon dan ban sepeda termasuk benda ....",
+        opts: ["padat", "cair", "gas"],
+        ans: 2,
+        exp: "Udara adalah benda gas yang mengisi seluruh ruang wadahnya."
+      },
+      {
+        type: "pg",
+        q: "Perubahan wujud benda dari PADAT menjadi CAIR disebut ....",
+        opts: ["membeku", "mencair", "menguap"],
+        ans: 1,
+        exp: "Mencair (meleleh) adalah perubahan wujud dari padat menjadi cair karena panas."
+      },
+      {
+        type: "pg",
+        q: "Es batu yang diletakkan di bawah sinar matahari lama-kelamaan berubah menjadi air. Peristiwa ini disebut ....",
+        opts: ["mencair", "membeku", "mengembun"],
+        ans: 0,
+        exp: "Es batu (padat) berubah menjadi air (cair) disebut mencair."
+      },
+      {
+        type: "pg",
+        q: "Perubahan wujud benda dari CAIR menjadi PADAT disebut ....",
+        opts: ["mencair", "membeku", "menyublim"],
+        ans: 1,
+        exp: "Membeku adalah perubahan dari cair menjadi padat karena didinginkan."
+      },
+      {
+        type: "pg",
+        q: "Contoh peristiwa MEMBEKU dalam kehidupan sehari-hari adalah ....",
+        opts: ["mentega dipanaskan di wajan", "air dimasukkan ke dalam freezer hingga menjadi es batu", "baju basah dijemur menjadi kering"],
+        ans: 1,
+        exp: "Air cair yang didinginkan di freezer berubah menjadi es batu padat (membeku)."
+      },
+      {
+        type: "pg",
+        q: "Perubahan wujud benda dari CAIR menjadi GAS disebut ....",
+        opts: ["menguap", "mengembun", "membeku"],
+        ans: 0,
+        exp: "Menguap adalah perubahan wujud dari cair menjadi gas."
+      },
+      {
+        type: "pg",
+        q: "Pakaian basah yang dijemur di bawah sinar matahari menjadi kering karena air pada pakaian mengalami peristiwa ....",
+        opts: ["membeku", "menguap", "mencair"],
+        ans: 1,
+        exp: "Air pada pakaian basah terkena panas matahari lalu berubah menjadi uap air (menguap)."
+      },
+      {
+        type: "pg",
+        q: "Munculnya titik-titik air di bagian luar gelas yang berisi air es adalah contoh peristiwa ....",
+        opts: ["mengembun (gas menjadi cair)", "mencair (padat menjadi cair)", "menyublim (padat menjadi gas)"],
+        ans: 0,
+        exp: "Uap air di udara (gas) menyentuh gelas dingin lalu berubah menjadi titik air (mengembun)."
+      },
+      {
+        type: "pg",
+        q: "Kapur barus (kamper) di dalam lemari lama-kelamaan mengecil dan habis sambil mengeluarkan bau harum. Peristiwa perubahan dari padat menjadi gas ini disebut ....",
+        opts: ["membeku", "menyublim", "mencair"],
+        ans: 1,
+        exp: "Menyublim adalah perubahan wujud benda dari padat langsung menjadi gas."
+      },
+
+      // === II. ESAI / URAIAN (41-50) ===
+      {
+        part: "II. ESAI / URAIAN (Tulis jawabanmu langsung pakai Pen Tablet atau Mode Ketik!)",
+        type: "essay",
+        q: "Apa perbedaan lingkungan alam dan lingkungan buatan? Berikan masing-masing 2 contohnya!",
+        ansText: "Lingkungan alam terbentuk alami (contoh: gunung, sungai, laut). Lingkungan buatan dibuat manusia (contoh: sawah, waduk, jembatan, taman)."
+      },
+      {
+        type: "essay",
+        q: "Sebutkan 2 cara menjaga kebersihan dan kelestarian lingkungan di sekitar kita!",
+        ansText: "Contoh: Membuang sampah pada tempatnya, menanam pohon/tanaman, tidak membuang sampah ke sungai, dan menjaga fasilitas umum."
+      },
+      {
+        type: "essay",
+        q: "Sebutkan 5 alat indra (pancaindra) manusia beserta fungsinya!",
+        ansText: "1) Mata: melihat, 2) Telinga: mendengar, 3) Hidung: mencium bau, 4) Lidah: mengecap rasa, 5) Kulit: meraba."
+      },
+      {
+        type: "essay",
+        q: "Sebutkan 2 cara merawat kesehatan mata agar tetap sehat!",
+        ansText: "Contoh: Membaca di tempat yang cukup terang, tidak menonton TV/HP terlalu dekat, dan makan makanan bergizi seperti wortel."
+      },
+      {
+        type: "essay",
+        q: "Sebutkan 4 rasa utama yang dapat dikecap oleh lidah kita!",
+        ansText: "Manis, asin, asam, dan pahit."
+      },
+      {
+        type: "essay",
+        q: "Sebutkan 3 wujud benda beserta masing-masing 2 contohnya!",
+        ansText: "Padat: meja, pensil. Cair: air, susu/minyak. Gas: udara, uap air."
+      },
+      {
+        type: "essay",
+        q: "Sebutkan 2 sifat benda cair!",
+        ansText: "Bentuknya selalu mengikuti wadahnya, mengalir dari tempat tinggi ke tempat rendah, dan permukaannya tenang selalu datar."
+      },
+      {
+        type: "essay",
+        q: "Apa yang dimaksud dengan mencair dan membeku? Berikan masing-masing 1 contohnya!",
+        ansText: "Mencair = padat jadi cair (contoh: es batu meleleh). Membeku = cair jadi padat (contoh: air jadi es batu di freezer)."
+      },
+      {
+        type: "essay",
+        q: "Mengapa baju basah yang dijemur di bawah matahari bisa menjadi kering? Perubahan wujud apa yang terjadi?",
+        ansText: "Karena air di baju terkena panas matahari lalu berubah menjadi uap air. Perubahan wujud yang terjadi adalah menguap (cair menjadi gas)."
+      },
+      {
+        type: "essay",
+        q: "Berikan 1 contoh peristiwa mengembun dan 1 contoh peristiwa menyublim dalam kehidupan sehari-hari!",
+        ansText: "Mengembun: titik-titik air di luar gelas es atau embun pagi di daun. Menyublim: kapur barus (kamper) di lemari yang makin lama makin kecil."
+      }
+    ];
+
+    const SCI_QUESTIONS = [
+      // === I. MULTIPLE CHOICE (1-40) ===
+      // 1. Matter & Materials (Properties) (1-6)
+      {
+        part: "I. MULTIPLE CHOICE (Choose the best answer A, B, or C!)",
+        topic: "1. Matter & Materials — Properties (No. 1–6)",
+        type: "pg",
+        q: "Glass is used to make windows because glass is ....",
+        opts: ["transparent (we can see through it)", "soft like cotton", "absorbent like a sponge"],
+        ans: 0,
+        exp: "Glass is transparent, allowing light to pass through so we can see outside."
+      },
+      {
+        type: "pg",
+        q: "A raincoat and an umbrella are made of plastic because plastic is ....",
+        opts: ["waterproof (does not let water through)", "absorbent", "fragile"],
+        ans: 0,
+        exp: "Waterproof materials keep water out, perfect for raincoats and umbrellas."
+      },
+      {
+        type: "pg",
+        q: "A rubber band can be stretched and returns to its original shape. Rubber is ....",
+        opts: ["elastic and flexible", "hard and rigid", "rough and heavy"],
+        ans: 0,
+        exp: "Rubber is elastic and flexible."
+      },
+      {
+        type: "pg",
+        q: "A towel is used to dry our wet hands because cloth is ....",
+        opts: ["waterproof", "absorbent (soaks up water)", "transparent"],
+        ans: 1,
+        exp: "Towels are made of absorbent cotton cloth that soaks up water."
+      },
+      {
+        type: "pg",
+        q: "Rocks and metal are ... and strong, so they are used to build bridges and houses.",
+        opts: ["hard", "soft", "elastic"],
+        ans: 0,
+        exp: "Rocks and metal are hard and strong."
+      },
+      {
+        type: "pg",
+        q: "Which material is SOFT and comfortable for making pillows and teddy bears?",
+        opts: ["Cotton", "Iron", "Glass"],
+        ans: 0,
+        exp: "Cotton is soft and light, ideal for pillows and stuffed toys."
+      },
+
+      // 2. Natural & Manufactured Materials (7-12)
+      {
+        topic: "2. Natural & Manufactured Materials (No. 7–12)",
+        type: "pg",
+        q: "Materials that come directly from plants, animals, or the ground are called ... materials.",
+        opts: ["natural", "manufactured", "plastic"],
+        ans: 0,
+        exp: "Natural materials come from nature (trees, animals, rocks, soil)."
+      },
+      {
+        type: "pg",
+        q: "Materials that are made by humans in factories are called ... materials.",
+        opts: ["natural", "manufactured (man-made)", "wild"],
+        ans: 1,
+        exp: "Manufactured (man-made) materials are produced by humans, such as plastic and glass."
+      },
+      {
+        type: "pg",
+        q: "Which group contains ONLY NATURAL materials?",
+        opts: ["Wood, wool, cotton, rock", "Plastic, glass, nylon", "Steel, plastic, paper"],
+        ans: 0,
+        exp: "Wood (trees), wool (sheep), cotton (plants), and rock (earth) are all natural materials."
+      },
+      {
+        type: "pg",
+        q: "Which group contains ONLY MANUFACTURED (man-made) materials?",
+        opts: ["Cotton, silk, leather", "Plastic, glass, nylon", "Wood, sand, clay"],
+        ans: 1,
+        exp: "Plastic, glass, and nylon are manufactured materials."
+      },
+      {
+        type: "pg",
+        q: "Wool is a natural material that comes from ....",
+        opts: ["sheep", "trees", "sand"],
+        ans: 0,
+        exp: "Wool comes from sheep's fleece."
+      },
+      {
+        type: "pg",
+        q: "Paper is a manufactured material made by processing ... from trees.",
+        opts: ["wood", "metal", "oil"],
+        ans: 0,
+        exp: "Paper is made from wood pulp."
+      },
+
+      // 3. Healthy Food & Food Pyramid (13-18)
+      {
+        topic: "3. Healthy Food — Food Pyramid (No. 13–18)",
+        reading: {
+          title: "🥗 Look at the Food Pyramid below to answer questions 13–16!",
+          body: FOOD_PYRAMID_SVG
+        },
+        type: "pg",
+        q: "At the bottom (base) of the Food Pyramid, which food group should we EAT MOST for energy?",
+        opts: ["Rice, bread, noodles & grains", "Candy and soda", "Oil and butter"],
+        ans: 0,
+        exp: "Grains/carbohydrates (rice, bread, noodles) are at the base of the Food Pyramid and give us energy."
+      },
+      {
+        type: "pg",
+        q: "At the very TOP of the Food Pyramid, which foods should we EAT LEAST?",
+        opts: ["Fruits and vegetables", "Fats, oils, and sweets", "Rice and bread"],
+        ans: 1,
+        exp: "Fats, oils, and sweets are at the top of the pyramid — we should eat them in small amounts."
+      },
+      {
+        type: "pg",
+        q: "Fruits and vegetables are rich in vitamins and minerals to help our body ....",
+        opts: ["stay healthy and fight diseases", "get sleepy all day", "get toothache"],
+        ans: 0,
+        exp: "Fruits and vegetables contain vitamins that keep us healthy and protect us from illness."
+      },
+      {
+        type: "pg",
+        q: "Meat, fish, eggs, and milk help our body ....",
+        opts: ["grow tall and build strong muscles & bones", "feel dizzy", "become lazy"],
+        ans: 0,
+        exp: "Protein (fish, meat, eggs) helps us grow, and milk (calcium) builds strong bones and teeth."
+      },
+      {
+        type: "pg",
+        q: "Eating the right amounts of food from all groups of the Food Pyramid is called a ....",
+        opts: ["balanced diet", "fast food", "sweet snack"],
+        ans: 0,
+        exp: "A balanced diet means eating healthy foods from all food groups in the right amounts."
+      },
+      {
+        type: "pg",
+        q: "Which drink is the healthiest for our body every day?",
+        opts: ["Clean water and milk", "Sweet soda every hour", "Coffee"],
+        ans: 0,
+        exp: "Clean water and milk keep our body hydrated and healthy."
+      },
+
+      // 4. Signs of Illness & Healthy Lifestyle (19-24)
+      {
+        topic: "4. Signs of Illness & Healthy Lifestyle (No. 19–24)",
+        type: "pg",
+        q: "When our body temperature feels very hot and we feel weak, this sign of illness is called ....",
+        opts: ["fever", "hunger", "happiness"],
+        ans: 0,
+        exp: "A high body temperature is called a fever."
+      },
+      {
+        type: "pg",
+        q: "Coughing, sneezing, and a runny nose are common signs of ....",
+        opts: ["a cold / flu", "strong muscles", "healthy skin"],
+        ans: 0,
+        exp: "Cough, sneezing, and runny nose are typical signs of a cold or flu."
+      },
+      {
+        type: "pg",
+        q: "If we eat dirty food without washing our hands, we might get a ....",
+        opts: ["stomachache", "better eyesight", "taller body"],
+        ans: 0,
+        exp: "Germs on dirty hands or food can cause a stomachache."
+      },
+      {
+        type: "pg",
+        q: "When we are sick, what should we do?",
+        opts: ["Play in the rain all day", "Rest, drink enough water, and see a doctor", "Eat lots of candy"],
+        ans: 1,
+        exp: "Resting, drinking water, and seeing a doctor help our body recover."
+      },
+      {
+        type: "pg",
+        q: "Which habit is part of a HEALTHY LIFESTYLE?",
+        opts: ["Sleeping late every night", "Exercising regularly, eating healthy food, and sleeping enough", "Never washing hands"],
+        ans: 1,
+        exp: "Regular exercise, healthy food, cleanliness, and enough sleep make a healthy lifestyle."
+      },
+      {
+        type: "pg",
+        q: "To stop germs from spreading when we cough or sneeze, we should ....",
+        opts: ["cover our mouth and nose with a tissue or elbow", "cough directly on our friend's face", "never wash our hands"],
+        ans: 0,
+        exp: "Covering our mouth and nose prevents germs from spreading to others."
+      },
+
+      // 5. Our Teeth: Function & Amount (25-30)
+      {
+        topic: "5. Our Teeth — Function & Amount (No. 25–30)",
+        type: "pg",
+        q: "How many MILK TEETH (baby teeth) does a young child have?",
+        opts: ["20 teeth", "32 teeth", "10 teeth"],
+        ans: 0,
+        exp: "Children have 20 milk teeth (baby teeth)."
+      },
+      {
+        type: "pg",
+        q: "How many PERMANENT TEETH (adult teeth) does an adult have?",
+        opts: ["20 teeth", "32 teeth", "50 teeth"],
+        ans: 1,
+        exp: "Adults have 32 permanent teeth."
+      },
+      {
+        type: "pg",
+        q: "Our sharp front teeth used for CUTTING and BITING food are called ....",
+        opts: ["incisors", "molars", "gums"],
+        ans: 0,
+        exp: "Incisors are the flat, sharp front teeth used for cutting and biting food."
+      },
+      {
+        type: "pg",
+        q: "The pointed teeth next to the incisors used for TEARING food are called ....",
+        opts: ["incisors", "canines", "molars"],
+        ans: 1,
+        exp: "Canines are pointed teeth used for tearing food."
+      },
+      {
+        type: "pg",
+        q: "The wide, flat teeth at the back of our mouth used for CHEWING and GRINDING food are called ....",
+        opts: ["molars", "incisors", "canines"],
+        ans: 0,
+        exp: "Molars (and premolars) are flat back teeth for chewing and grinding food."
+      },
+      {
+        type: "pg",
+        q: "To keep our teeth healthy and prevent cavities, we should brush our teeth ....",
+        opts: ["once a week", "at least twice a day (morning and before bed)", "only on Sundays"],
+        ans: 1,
+        exp: "Brushing twice a day and visiting the dentist keep our teeth strong and clean."
+      },
+
+      // 6. Environment: Condition & Habitat (31-35)
+      {
+        topic: "6. Environment — Condition & Habitat (No. 31–35)",
+        type: "pg",
+        q: "The natural home where a plant or animal lives is called its ....",
+        opts: ["habitat", "pyramid", "tooth"],
+        ans: 0,
+        exp: "A habitat is the natural home of a living thing."
+      },
+      {
+        type: "pg",
+        q: "A DESERT habitat has a ... condition.",
+        opts: ["hot and very dry", "freezing cold and icy", "deep underwater"],
+        ans: 0,
+        exp: "Deserts are hot and very dry; camels and cacti live there."
+      },
+      {
+        type: "pg",
+        q: "Which animal lives in a COLD and ICY polar habitat?",
+        opts: ["Polar bear and penguin", "Camel and scorpion", "Monkey and parrot"],
+        ans: 0,
+        exp: "Polar bears (Arctic) and penguins (Antarctica) live in cold, icy habitats."
+      },
+      {
+        type: "pg",
+        q: "Frogs, fish, and water lilies live in a wet ... habitat.",
+        opts: ["pond", "desert", "volcano"],
+        ans: 0,
+        exp: "Ponds are wet freshwater habitats for frogs, fish, and water lilies."
+      },
+      {
+        type: "pg",
+        q: "A rainforest habitat is warm, wet, and full of tall trees. Which animals live in a rainforest?",
+        opts: ["Monkeys, birds, and snakes", "Whales and sharks", "Polar bears and seals"],
+        ans: 0,
+        exp: "Monkeys, colorful birds, and snakes live in rainforests."
+      },
+
+      // 7. Life Cycle (36-40)
+      {
+        topic: "7. Life Cycle (No. 36–40)",
+        reading: {
+          title: "🦋 Look at the Butterfly Life Cycle below to answer questions 36–37!",
+          body: LIFECYCLE_SVG
+        },
+        type: "pg",
+        q: "What is the correct order of a butterfly's life cycle?",
+        opts: ["Egg → Caterpillar → Pupa → Butterfly", "Butterfly → Pupa → Egg → Caterpillar", "Egg → Tadpole → Frog"],
+        ans: 0,
+        exp: "A butterfly grows from Egg → Caterpillar (larva) → Pupa (chrysalis) → Adult Butterfly."
+      },
+      {
+        type: "pg",
+        q: "In a butterfly's life cycle, the caterpillar spins a case around itself and becomes a ....",
+        opts: ["pupa (chrysalis)", "tadpole", "seed"],
+        ans: 0,
+        exp: "After the caterpillar stage, it forms a pupa (chrysalis) before becoming a butterfly."
+      },
+      {
+        type: "pg",
+        q: "In a FROG's life cycle, what hatches from the frog's egg in the water?",
+        opts: ["A tadpole", "A caterpillar", "A chick"],
+        ans: 0,
+        exp: "Frog life cycle: Egg → Tadpole → Froglet → Adult Frog."
+      },
+      {
+        type: "pg",
+        q: "What is the correct life cycle of a CHICKEN?",
+        opts: ["Egg → Chick → Adult chicken", "Seed → Sprout → Chicken", "Egg → Pupa → Chicken"],
+        ans: 0,
+        exp: "A chicken hatches from an egg as a chick, then grows into an adult chicken."
+      },
+      {
+        type: "pg",
+        q: "A flowering plant's life cycle starts from a ....",
+        opts: ["seed", "pupa", "tadpole"],
+        ans: 0,
+        exp: "Plant life cycle: Seed → Sprout (seedling) → Young plant → Adult plant with flowers/fruits."
+      },
+
+      // === II. ESSAY (41-50) ===
+      {
+        part: "II. ESSAY (Write your answer using the Tablet Pen or Typing Mode!)",
+        type: "essay",
+        q: "Why is glass used for windows and why is plastic used for raincoats?",
+        ansText: "Glass is transparent (we can see through it). Plastic is waterproof (keeps rain/water out)."
+      },
+      {
+        type: "essay",
+        q: "Write 2 examples of NATURAL materials and 2 examples of MANUFACTURED materials!",
+        ansText: "Natural: wood, cotton, wool, rock (any 2). Manufactured: plastic, glass, paper, nylon (any 2)."
+      },
+      {
+        type: "essay",
+        q: "In the Food Pyramid, which foods should we eat MOST and which foods should we eat LEAST?",
+        ansText: "Eat most: grains/carbohydrates (rice, bread, noodles). Eat least: fats, oils, and sweets/candy."
+      },
+      {
+        type: "essay",
+        q: "Mention 3 common signs of illness!",
+        ansText: "Examples: fever, cough, runny nose, sore throat, headache, stomachache, feeling weak (any 3)."
+      },
+      {
+        type: "essay",
+        q: "Write 3 habits of a healthy lifestyle!",
+        ansText: "Examples: eating healthy/balanced food, exercising regularly, washing hands, brushing teeth, drinking enough water, getting enough sleep (any 3)."
+      },
+      {
+        type: "essay",
+        q: "How many milk teeth does a child have, and how many permanent teeth does an adult have?",
+        ansText: "A child has 20 milk teeth, and an adult has 32 permanent teeth."
+      },
+      {
+        type: "essay",
+        q: "Write the function of these teeth:\na. Incisors = ....\nb. Canines = ....\nc. Molars = ....",
+        ansText: "a. Incisors: cutting/biting food, b. Canines: tearing food, c. Molars: chewing/grinding food."
+      },
+      {
+        type: "essay",
+        q: "Match each animal with its habitat (Desert / Polar / Pond):\na. Camel -> ....\nb. Polar bear -> ....\nc. Frog -> ....",
+        ansText: "a. Camel -> Desert, b. Polar bear -> Polar (Arctic), c. Frog -> Pond."
+      },
+      {
+        type: "essay",
+        q: "Write the 4 stages of a BUTTERFLY's life cycle in order!",
+        ansText: "1) Egg → 2) Caterpillar (larva) → 3) Pupa (chrysalis) → 4) Adult butterfly."
+      },
+      {
+        type: "essay",
+        q: "Write the stages of a FROG's life cycle in order!",
+        ansText: "Egg → Tadpole → Froglet → Adult frog."
+      }
+    ];
+
+    let currentTab = "ipa";
+    let parentUnlocked = false;
+    let isGraded = false;
+    let state = {
+      name: "",
+      kelas: "2 SD (P2D)",
+      pg: {},
+      essayText: {},
+      essayMode: {},
+      drawings: {}
+    };
+    const canvasControllers = {};
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+      } catch (e) {}
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const pill = document.getElementById("saveStatus");
+        if (pill) pill.textContent = "💾 Tersimpan otomatis";
+      } catch (e) {}
+    }
+
+    function saveMeta() {
+      state.name = document.getElementById("studentName").value;
+      state.kelas = document.getElementById("studentClass").value;
+      persistState();
+    }
+
+    function renderList(containerId, pgKeyId, essayKeyId, questions, prefix) {
+      const container = document.getElementById(containerId);
+      const pgKeyGrid = document.getElementById(pgKeyId);
+      const essayKeyList = document.getElementById(essayKeyId);
+
+      let html = "";
+      let pgKeyHtml = "";
+      let essayKeyHtml = "";
+
+      questions.forEach((item, idx) => {
+        const num = idx + 1;
+        const qId = `${prefix}-${num}`;
+
+        if (item.part) html += `<div class="part-banner">${item.part}</div>`;
+        if (item.topic) html += `<div class="topic-divider">${item.topic}</div>`;
+        if (item.reading) {
+          html += `
+            <div class="reading-box">
+              <h4>${item.reading.title}</h4>
+              ${item.reading.body}
+            </div>
+          `;
+        }
+
+        const formattedQ = item.q.replace(/\n/g, "<br/>");
+        html += `<div class="q-card" id="card-${qId}">`;
+        html += `<p class="q-text"><span class="q-num">${num}</span> ${formattedQ}</p>`;
+
+        if (item.type === "pg") {
+          html += `<div class="options">`;
+          item.opts.forEach((opt, oIdx) => {
+            html += `
+              <label class="opt-label" id="lbl-${qId}-${oIdx}">
+                <input type="radio" name="${qId}" value="${oIdx}" onchange="selectAns('${qId}', ${oIdx})" />
+                <span class="opt-key">${LETTERS[oIdx]}.</span>
+                <span>${opt}</span>
+              </label>
+            `;
+          });
+          html += `</div>`;
+          html += `<div class="explain" id="exp-${qId}"><strong>Kunci: ${LETTERS[item.ans]}.</strong> ${item.exp}</div>`;
+          pgKeyHtml += `<div class="key-item">${num}. ${LETTERS[item.ans]}</div>`;
+        } else {
+          html += `
+            <div class="essay-tools no-print">
+              <div class="mode-switch">
+                <button type="button" class="mini-btn active" id="mode-pen-${qId}" onclick="setEssayMode('${qId}', 'pen')">✍️ Tulis Pen</button>
+                <button type="button" class="mini-btn" id="mode-type-${qId}" onclick="setEssayMode('${qId}', 'type')">⌨️ Ketik</button>
+              </div>
+              <div class="pen-controls" id="pencontrols-${qId}">
+                <button type="button" class="color-dot active" id="col-blue-${qId}" style="background:#1d4ed8;" title="Pena Biru" onclick="setPenColor('${qId}', '#1d4ed8', 'blue')"></button>
+                <button type="button" class="color-dot" id="col-black-${qId}" style="background:#0f172a;" title="Pena Hitam" onclick="setPenColor('${qId}', '#0f172a', 'black')"></button>
+                <button type="button" class="tool-chip" onclick="undoCanvas('${qId}')">↩️ Undo</button>
+                <button type="button" class="tool-chip" onclick="clearCanvas('${qId}')">🧹 Hapus</button>
+              </div>
+            </div>
+            <div class="canvas-wrap empty-canvas" id="cwrap-${qId}">
+              <canvas class="pen-canvas" id="canvas-${qId}"></canvas>
+              <span class="canvas-hint">Tulis pakai pen / jari di sini</span>
+            </div>
+            <textarea class="essay-input hidden" id="essay-${qId}" placeholder="Ketik jawabanmu di sini..." oninput="inputEssay('${qId}', this.value)"></textarea>
+            <div class="print-lines show-on-print" id="plines-${qId}">
+              <div class="print-line"></div>
+              <div class="print-line"></div>
+              <div class="print-line"></div>
+            </div>
+            <div class="explain" id="exp-${qId}"><strong>Contoh Jawaban Benar:</strong> ${item.ansText}</div>
+          `;
+          essayKeyHtml += `<li>${item.ansText}</li>`;
+        }
+
+        html += `</div>`;
+      });
+
+      container.innerHTML = html;
+      pgKeyGrid.innerHTML = pgKeyHtml;
+      essayKeyList.innerHTML = essayKeyHtml;
+    }
+
+    function initCanvases() {
+      const all = [
+        ...IPA_QUESTIONS.map((q, i) => ({ q, id: `ipa-${i + 1}` })),
+        ...SCI_QUESTIONS.map((q, i) => ({ q, id: `sci-${i + 1}` }))
+      ].filter(x => x.q.type === "essay");
+
+      all.forEach(({ id }) => {
+        const canvas = document.getElementById(`canvas-${id}`);
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const ctrl = {
+          canvas,
+          ctx,
+          drawing: false,
+          color: "#1d4ed8",
+          strokes: [],
+          currentStroke: null,
+          initialized: false
+        };
+        canvasControllers[id] = ctrl;
+
+        function resizeCanvas() {
+          const rect = canvas.getBoundingClientRect();
+          if (rect.width === 0) return;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.round(rect.width * dpr);
+          canvas.height = Math.round(rect.height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          redraw(ctrl);
+          if (!ctrl.initialized && state.drawings[id]) {
+            const img = new Image();
+            img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+            img.src = state.drawings[id];
+            markCanvasHasDrawing(id, true);
+          }
+          ctrl.initialized = true;
+        }
+
+        function redraw(c) {
+          const rect = c.canvas.getBoundingClientRect();
+          c.ctx.clearRect(0, 0, rect.width, rect.height);
+          c.strokes.forEach(st => {
+            c.ctx.beginPath();
+            c.ctx.strokeStyle = st.color;
+            c.ctx.lineWidth = st.width;
+            st.pts.forEach((p, idx) => {
+              if (idx === 0) c.ctx.moveTo(p.x, p.y);
+              else c.ctx.lineTo(p.x, p.y);
+            });
+            c.ctx.stroke();
+          });
+        }
+
+        function getPos(e) {
+          const r = canvas.getBoundingClientRect();
+          return { x: e.clientX - r.left, y: e.clientY - r.top };
+        }
+
+        canvas.addEventListener("pointerdown", e => {
+          if (!ctrl.initialized) resizeCanvas();
+          canvas.setPointerCapture(e.pointerId);
+          ctrl.drawing = true;
+          const pt = getPos(e);
+          const width = e.pointerType === "pen" ? 2.4 : 2.8;
+          ctrl.currentStroke = { color: ctrl.color, width, pts: [pt] };
+          ctrl.strokes.push(ctrl.currentStroke);
+          ctx.beginPath();
+          ctx.strokeStyle = ctrl.color;
+          ctx.lineWidth = width;
+          ctx.moveTo(pt.x, pt.y);
+          ctx.lineTo(pt.x + 0.1, pt.y + 0.1);
+          ctx.stroke();
+        });
+
+        canvas.addEventListener("pointermove", e => {
+          if (!ctrl.drawing || !ctrl.currentStroke) return;
+          const pt = getPos(e);
+          ctrl.currentStroke.pts.push(pt);
+          ctx.lineTo(pt.x, pt.y);
+          ctx.stroke();
+        });
+
+        function finishStroke() {
+          if (!ctrl.drawing) return;
+          ctrl.drawing = false;
+          ctrl.currentStroke = null;
+          saveCanvasData(id);
+        }
+
+        canvas.addEventListener("pointerup", finishStroke);
+        canvas.addEventListener("pointercancel", finishStroke);
+
+        ctrl.resize = resizeCanvas;
+        ctrl.redraw = () => redraw(ctrl);
+        resizeCanvas();
+      });
+    }
+
+    function markCanvasHasDrawing(qId, has) {
+      const wrap = document.getElementById(`cwrap-${qId}`);
+      const plines = document.getElementById(`plines-${qId}`);
+      if (wrap) {
+        wrap.classList.toggle("has-drawing", has);
+        wrap.classList.toggle("empty-canvas", !has);
+      }
+      if (plines) plines.classList.toggle("show-on-print", !has);
+    }
+
+    function saveCanvasData(qId) {
+      const ctrl = canvasControllers[qId];
+      if (!ctrl) return;
+      state.drawings[qId] = ctrl.canvas.toDataURL("image/png");
+      markCanvasHasDrawing(qId, true);
+      persistState();
+      updateProgress();
+    }
+
+    function setPenColor(qId, hex, name) {
+      const ctrl = canvasControllers[qId];
+      if (ctrl) ctrl.color = hex;
+      document.getElementById(`col-blue-${qId}`).classList.toggle("active", name === "blue");
+      document.getElementById(`col-black-${qId}`).classList.toggle("active", name === "black");
+    }
+
+    function undoCanvas(qId) {
+      const ctrl = canvasControllers[qId];
+      if (!ctrl) return;
+      ctrl.strokes.pop();
+      ctrl.redraw();
+      if (ctrl.strokes.length === 0) {
+        delete state.drawings[qId];
+        markCanvasHasDrawing(qId, false);
+      } else {
+        state.drawings[qId] = ctrl.canvas.toDataURL("image/png");
+      }
+      persistState();
+      updateProgress();
+    }
+
+    function clearCanvas(qId) {
+      const ctrl = canvasControllers[qId];
+      if (!ctrl) return;
+      ctrl.strokes = [];
+      ctrl.redraw();
+      delete state.drawings[qId];
+      markCanvasHasDrawing(qId, false);
+      persistState();
+      updateProgress();
+    }
+
+    function setEssayMode(qId, mode) {
+      state.essayMode[qId] = mode;
+      const isPen = mode === "pen";
+      document.getElementById(`mode-pen-${qId}`).classList.toggle("active", isPen);
+      document.getElementById(`mode-type-${qId}`).classList.toggle("active", !isPen);
+      document.getElementById(`pencontrols-${qId}`).classList.toggle("hidden", !isPen);
+      document.getElementById(`cwrap-${qId}`).classList.toggle("hidden", !isPen);
+      document.getElementById(`essay-${qId}`).classList.toggle("hidden", isPen);
+      if (isPen && canvasControllers[qId]) setTimeout(() => canvasControllers[qId].resize(), 20);
+      persistState();
+    }
+
+    function selectAns(qId, optIdx) {
+      state.pg[qId] = optIdx;
+      for (let i = 0; i < 3; i++) {
+        const lbl = document.getElementById(`lbl-${qId}-${i}`);
+        if (lbl) {
+          lbl.classList.remove("selected", "correct", "wrong");
+          if (i === optIdx) lbl.classList.add("selected");
+        }
+      }
+      persistState();
+      updateProgress();
+    }
+
+    function inputEssay(qId, val) {
+      if (val.trim().length > 0) state.essayText[qId] = val;
+      else delete state.essayText[qId];
+      persistState();
+      updateProgress();
+    }
+
+    function restoreUI() {
+      document.getElementById("studentName").value = state.name || "";
+      document.getElementById("studentClass").value = state.kelas || "2 SD (P2D)";
+
+      Object.entries(state.pg || {}).forEach(([qId, optIdx]) => {
+        const radio = document.querySelector(`input[name="${qId}"][value="${optIdx}"]`);
+        if (radio) radio.checked = true;
+        const lbl = document.getElementById(`lbl-${qId}-${optIdx}`);
+        if (lbl) lbl.classList.add("selected");
+      });
+
+      Object.entries(state.essayText || {}).forEach(([qId, val]) => {
+        const ta = document.getElementById(`essay-${qId}`);
+        if (ta) ta.value = val;
+      });
+
+      Object.entries(state.essayMode || {}).forEach(([qId, mode]) => {
+        if (mode === "type") setEssayMode(qId, "type");
+      });
+    }
+
+    function getActiveRange() {
+      if (currentTab === "ipa") return [{ prefix: "ipa", list: IPA_QUESTIONS }];
+      if (currentTab === "sci") return [{ prefix: "sci", list: SCI_QUESTIONS }];
+      return [
+        { prefix: "ipa", list: IPA_QUESTIONS },
+        { prefix: "sci", list: SCI_QUESTIONS }
+      ];
+    }
+
+    function isAnswered(qId, type) {
+      if (type === "pg") return state.pg[qId] !== undefined;
+      return Boolean((state.essayText[qId] && state.essayText[qId].trim()) || state.drawings[qId]);
+    }
+
+    function updateProgress() {
+      const groups = getActiveRange();
+      let total = 0;
+      let answered = 0;
+      groups.forEach(g => {
+        total += g.list.length;
+        g.list.forEach((item, i) => {
+          if (isAnswered(`${g.prefix}-${i + 1}`, item.type)) answered++;
+        });
+      });
+      const pct = total ? Math.round((answered / total) * 100) : 0;
+      document.getElementById("progressText").textContent = `Terjawab: ${answered} / ${total} soal (${pct}%)`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.getElementById("tab-ipa").classList.toggle("active", tab === "ipa");
+      document.getElementById("tab-sci").classList.toggle("active", tab === "sci");
+      document.getElementById("tab-all").classList.toggle("active", tab === "all");
+
+      document.getElementById("block-ipa").classList.toggle("hidden", tab === "sci");
+      document.getElementById("block-sci").classList.toggle("hidden", tab === "ipa");
+      document.getElementById("scoreBanner").classList.remove("show");
+      updateProgress();
+
+      setTimeout(() => Object.values(canvasControllers).forEach(c => c.resize()), 30);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function applyReviewVisibility() {
+      const groups = getActiveRange();
+      groups.forEach(g => {
+        g.list.forEach((item, idx) => {
+          const qId = `${g.prefix}-${idx + 1}`;
+          const exp = document.getElementById(`exp-${qId}`);
+          if (item.type === "pg") {
+            const picked = state.pg[qId];
+            for (let i = 0; i < 3; i++) {
+              const lbl = document.getElementById(`lbl-${qId}-${i}`);
+              lbl.classList.remove("selected", "correct", "wrong");
+              if (parentUnlocked && isGraded) {
+                if (i === item.ans) lbl.classList.add("correct");
+                else if (picked === i && picked !== item.ans) lbl.classList.add("wrong");
+              } else if (picked === i) {
+                lbl.classList.add("selected");
+              }
+            }
+          }
+          if (exp) exp.classList.toggle("show", parentUnlocked && isGraded);
+        });
+      });
+    }
+
+    function gradeQuiz() {
+      isGraded = true;
+      const groups = getActiveRange();
+      let totalPG = 0;
+      let correctPG = 0;
+      let totalEssay = 0;
+
+      groups.forEach(g => {
+        g.list.forEach((item, idx) => {
+          const qId = `${g.prefix}-${idx + 1}`;
+          if (item.type === "pg") {
+            totalPG++;
+            if (state.pg[qId] === item.ans) correctPG++;
+          } else {
+            totalEssay++;
+          }
+        });
+      });
+
+      const scorePG = Math.round((correctPG / totalPG) * 100);
+      let stars = "⭐⭐";
+      let praise = "Terus semangat berlatih ya! 💪";
+      if (scorePG >= 90) {
+        stars = "🌟🌟🌟🌟🌟";
+        praise = "Hebat sekali! Nilai Pilihan Gandanya sangat memuaskan! 🎉";
+      } else if (scorePG >= 75) {
+        stars = "⭐⭐⭐⭐";
+        praise = "Bagus sekali! Sedikit lagi sempurna! 👏";
+      } else if (scorePG >= 60) {
+        stars = "⭐⭐⭐";
+        praise = "Cukup baik! Ayo ulangi pelan-pelan biar makin mantap! 😊";
+      }
+
+      if (!parentUnlocked) {
+        praise += " (Minta Ayah/Ibu buka 🔒 Kunci Ortu untuk melihat pembahasan & koreksi esai.)";
+      }
+
+      document.getElementById("scoreStars").textContent = stars;
+      document.getElementById("scoreTitle").textContent = `Nilai Pilihan Ganda: ${scorePG} (Benar ${correctPG} dari ${totalPG} soal PG + ${totalEssay} Esai)`;
+      document.getElementById("scoreDesc").textContent = praise;
+      document.getElementById("scoreBanner").classList.add("show");
+      document.getElementById("printScore").value = `${scorePG} (PG)`;
+
+      applyReviewVisibility();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetQuiz() {
+      if (!confirm("Yakin mau mengulangi dan menghapus semua jawaban di tab ini?")) return;
+      isGraded = false;
+      const groups = getActiveRange();
+      groups.forEach(g => {
+        g.list.forEach((item, idx) => {
+          const qId = `${g.prefix}-${idx + 1}`;
+          if (item.type === "pg") {
+            delete state.pg[qId];
+            document.querySelectorAll(`input[name="${qId}"]`).forEach(el => (el.checked = false));
+            for (let i = 0; i < 3; i++) {
+              const lbl = document.getElementById(`lbl-${qId}-${i}`);
+              if (lbl) lbl.classList.remove("selected", "correct", "wrong");
+            }
+          } else {
+            delete state.essayText[qId];
+            const ta = document.getElementById(`essay-${qId}`);
+            if (ta) ta.value = "";
+            clearCanvas(qId);
+          }
+          const exp = document.getElementById(`exp-${qId}`);
+          if (exp) exp.classList.remove("show");
+        });
+      });
+      document.getElementById("scoreBanner").classList.remove("show");
+      document.getElementById("printScore").value = "";
+      persistState();
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function handleParentAccess() {
+      if (parentUnlocked) {
+        const sec = document.getElementById("keySection");
+        sec.classList.toggle("show");
+        if (sec.classList.contains("show")) sec.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      document.getElementById("pinInput").value = "";
+      document.getElementById("pinErr").textContent = "";
+      document.getElementById("pinModal").classList.add("show");
+      setTimeout(() => document.getElementById("pinInput").focus(), 50);
+    }
+
+    function closePinModal() {
+      document.getElementById("pinModal").classList.remove("show");
+    }
+
+    function verifyPin() {
+      const val = document.getElementById("pinInput").value.trim();
+      if (val === PARENT_PIN) {
+        parentUnlocked = true;
+        closePinModal();
+        const btn = document.getElementById("parentBtn");
+        btn.textContent = "🔓 Kunci Terbuka";
+        btn.classList.remove("btn-amber");
+        btn.classList.add("btn-unlocked");
+        document.getElementById("pdfKeyBtn").classList.remove("hidden");
+        document.getElementById("keySection").classList.add("show");
+        applyReviewVisibility();
+        document.getElementById("keySection").scrollIntoView({ behavior: "smooth" });
+      } else {
+        document.getElementById("pinErr").textContent = "PIN salah! Coba lagi ya.";
+        document.getElementById("pinInput").value = "";
+        document.getElementById("pinInput").focus();
+      }
+    }
+
+    function printPDF(withKeys) {
+      if (withKeys && !parentUnlocked) {
+        handleParentAccess();
+        return;
+      }
+      document.body.classList.remove("print-with-keys", "print-no-keys", "print-all");
+      document.body.classList.add(withKeys ? "print-with-keys" : "print-no-keys");
+      if (currentTab === "all") document.body.classList.add("print-all");
+      window.print();
+    }
+
+    // Boot
+    loadState();
+    renderList("ipa-list", "key-ipa-pg", "key-ipa-essay", IPA_QUESTIONS, "ipa");
+    renderList("sci-list", "key-sci-pg", "key-sci-essay", SCI_QUESTIONS, "sci");
+    initCanvases();
+    restoreUI();
+    updateProgress();
+  </script>
+</body>
+</html>

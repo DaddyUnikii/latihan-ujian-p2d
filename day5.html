@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Latihan Ujian Kelas 2 SD — Final Test P2D (Last Day: Mathematics)</title>
+  <style>
+    :root {
+      --bg: #fffbeb;
+      --card: #ffffff;
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --accent: #f59e0b;
+      --accent-soft: #fef3c7;
+      --green: #16a34a;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --ok-bg: #dcfce7;
+      --ok-border: #16a34a;
+      --ok-text: #166534;
+      --bad-bg: #fee2e2;
+      --bad-border: #dc2626;
+      --bad-text: #991b1b;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', 'Nunito', system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(249, 115, 22, 0.14), transparent 32%),
+        radial-gradient(circle at 88% 15%, rgba(59, 130, 246, 0.12), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 18px 14px 70px;
+    }
+
+    .container { max-width: 920px; margin: 0 auto; }
+
+    .day-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .day-link {
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+    }
+    .day-link.active {
+      background: #1e293b;
+      border-color: #1e293b;
+      color: #fff;
+    }
+
+    /* Header Banner */
+    .hero {
+      background: linear-gradient(135deg, #ea580c 0%, #f59e0b 55%, #eab308 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 24px 26px;
+      box-shadow: 0 12px 28px rgba(234, 88, 12, 0.22);
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "🧮";
+      position: absolute;
+      right: 22px;
+      top: 12px;
+      font-size: 54px;
+      opacity: 0.2;
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge {
+      display: inline-block;
+      background: #1e293b;
+      color: #fde047;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .save-pill {
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .hero h1 { margin: 10px 0 6px; font-size: 25px; line-height: 1.25; }
+    .hero p { margin: 0; font-size: 14.5px; opacity: 0.96; }
+
+    /* Student Identity Box */
+    .student-box {
+      background: #fff;
+      border: 2px solid #fed7aa;
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    .student-field {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .student-field input {
+      flex: 1;
+      border: none;
+      border-bottom: 2px dashed #fdba74;
+      padding: 5px 6px;
+      font-size: 15px;
+      font-family: inherit;
+      font-weight: 600;
+      color: var(--text);
+      background: transparent;
+      outline: none;
+    }
+    .student-field input:focus { border-bottom-color: var(--primary); }
+
+    /* Sticky Toolbar */
+    .toolbar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 2px solid #fed7aa;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      position: sticky;
+      top: 8px;
+      z-index: 30;
+      box-shadow: 0 8px 22px rgba(234, 88, 12, 0.09);
+    }
+
+    .tabs { display: flex; gap: 7px; flex-wrap: wrap; }
+    .tab-btn {
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 9px 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--primary); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #ea580c, #f59e0b);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+    }
+
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 9px 13px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary { background: #16a34a; color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: #1e293b; }
+    .btn-amber { background: #fbbf24; color: #1e293b; }
+    .btn-blue { background: #2563eb; color: #fff; }
+    .btn-unlocked { background: #7c3aed; color: #fff; }
+
+    /* Progress Bar */
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fff;
+      border: 2px solid #fed7aa;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #9a3412;
+    }
+    .progress-wrap {
+      flex: 1;
+      min-width: 180px;
+      background: #e2e8f0;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f97316, #f59e0b, #16a34a);
+      transition: width 0.25s ease;
+    }
+
+    /* Score Banner */
+    .score-banner {
+      display: none;
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border: 2.5px solid #f59e0b;
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.18);
+    }
+    .score-banner.show { display: block; }
+    .score-stars { font-size: 30px; letter-spacing: 4px; margin-bottom: 4px; }
+    .score-banner h2 { margin: 0 0 6px; font-size: 22px; color: #92400e; }
+    .score-banner p { margin: 0; font-size: 14.5px; color: #78350f; font-weight: 600; }
+
+    .part-banner {
+      background: linear-gradient(90deg, #ffedd5, #fef3c7);
+      color: #9a3412;
+      border: 2px solid #fdba74;
+      border-radius: 12px;
+      padding: 11px 16px;
+      margin: 18px 0 12px;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .topic-divider {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1.5px solid #93c5fd;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin: 12px 0 10px;
+    }
+
+    /* Vertical Math Stack */
+    .vstack {
+      display: inline-grid;
+      grid-template-columns: auto auto;
+      column-gap: 8px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 19px;
+      font-weight: 800;
+      background: #fff7ed;
+      border: 1.5px solid #fdba74;
+      border-radius: 10px;
+      padding: 8px 16px;
+      margin: 8px 0 4px 36px;
+      text-align: right;
+      color: #1e293b;
+    }
+    .vstack .vop { text-align: left; color: #ea580c; }
+    .vstack .vline {
+      grid-column: 1 / -1;
+      border-top: 2.5px solid #1e293b;
+      margin: 2px 0;
+    }
+    .vstack .vans { grid-column: 1 / -1; text-align: right; color: #ea580c; }
+
+    /* Number Line SVG */
+    .nl-wrap {
+      margin: 8px 0 10px;
+      overflow-x: auto;
+    }
+    .nl-wrap svg {
+      max-width: 100%;
+      height: auto;
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      display: block;
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--card);
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03);
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .q-text { font-size: 16px; font-weight: 700; margin: 0 0 12px; color: var(--text); }
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      height: 28px;
+      padding: 0 6px;
+      margin-right: 6px;
+      border-radius: 8px;
+      background: #ffedd5;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .options { display: grid; gap: 9px; }
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 15.5px;
+      background: #f8fafc;
+      transition: all 0.12s ease;
+    }
+    .opt-label:hover { border-color: #fdba74; background: #fff7ed; }
+    .opt-label input[type="radio"] { accent-color: var(--primary); transform: scale(1.25); cursor: pointer; }
+    .opt-key { font-weight: 800; color: var(--primary-dark); min-width: 22px; }
+    .opt-label.selected { border-color: var(--primary); background: #ffedd5; font-weight: 600; }
+    .opt-label.correct { border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok-text); font-weight: 700; }
+    .opt-label.wrong { border-color: var(--bad-border); background: var(--bad-bg); color: var(--bad-text); }
+
+    /* Essay Pen Canvas & Typing Mode */
+    .essay-tools {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: #e2e8f0;
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .mini-btn {
+      border: none;
+      background: transparent;
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .mini-btn.active { background: #fff; color: var(--primary-dark); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1); }
+    .pen-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .color-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2.5px solid #fff;
+      box-shadow: 0 0 0 1.5px #94a3b8;
+      cursor: pointer;
+    }
+    .color-dot.active { box-shadow: 0 0 0 2.5px var(--primary); transform: scale(1.1); }
+    .tool-chip {
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .tool-chip:active { background: #f1f5f9; }
+
+    .canvas-wrap {
+      position: relative;
+      border: 2px solid #fdba74;
+      border-radius: 12px;
+      overflow: hidden;
+      background:
+        linear-gradient(to right, rgba(251, 146, 60, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(251, 146, 60, 0.14) 1px, transparent 1px);
+      background-size: 26px 26px;
+      background-color: #ffffff;
+    }
+    .pen-canvas { display: block; width: 100%; height: 175px; touch-action: none; cursor: crosshair; }
+    .canvas-hint {
+      position: absolute;
+      bottom: 6px;
+      right: 10px;
+      font-size: 11px;
+      color: #94a3b8;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .essay-input {
+      width: 100%;
+      min-height: 95px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 15.5px;
+      color: var(--text);
+      background: #f8fafc;
+      resize: vertical;
+      outline: none;
+    }
+    .essay-input:focus { border-color: var(--primary); background: #fff; }
+
+    .print-lines { display: none; }
+    .print-line { border-bottom: 1px dashed #64748b; height: 28px; width: 100%; }
+
+    .explain {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: #f0fdf4;
+      border-left: 4px solid #16a34a;
+      font-size: 14px;
+      color: #166534;
+    }
+    .explain.show { display: block; }
+
+    /* Answer Key Section (Parent Only) */
+    .key-section {
+      display: none;
+      background: #fff;
+      border: 2px solid #c4b5fd;
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 24px;
+    }
+    .key-section.show { display: block; }
+    .key-section h3 { margin: 0 0 10px; color: #5b21b6; font-size: 17px; }
+    .key-section h4 { margin: 14px 0 8px; color: #334155; font-size: 14.5px; }
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+      gap: 6px;
+      font-size: 13.5px;
+    }
+    .key-item {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 8px;
+      padding: 5px 8px;
+      text-align: center;
+      font-weight: 800;
+      color: #4c1d95;
+    }
+    .essay-key-list { margin: 0; padding-left: 24px; font-size: 14px; }
+    .essay-key-list li { margin-bottom: 6px; line-height: 1.45; }
+
+    /* PIN Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 24px;
+      width: 100%;
+      max-width: 360px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+      text-align: center;
+    }
+    .modal-card h3 { margin: 0 0 6px; font-size: 19px; color: var(--primary-dark); }
+    .modal-card p { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); }
+    .pin-input {
+      width: 100%;
+      padding: 12px;
+      font-size: 20px;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 6px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      outline: none;
+      margin-bottom: 10px;
+    }
+    .pin-input:focus { border-color: var(--primary); }
+    .pin-err { color: #dc2626; font-size: 13px; font-weight: 700; min-height: 18px; margin-bottom: 10px; }
+    .modal-actions { display: flex; gap: 8px; justify-content: center; }
+
+    .hidden { display: none !important; }
+
+    /* Print Styles */
+    @media print {
+      body { background: #fff !important; padding: 0; font-size: 11.5pt; }
+      .container { max-width: 100%; }
+      .toolbar, .status-bar, .score-banner, .no-print, .essay-tools, .canvas-hint, .modal-backdrop {
+        display: none !important;
+      }
+      .hero {
+        background: #fff !important;
+        color: #000 !important;
+        border: 2px solid #1e293b;
+        box-shadow: none;
+        padding: 12px 16px;
+        margin-bottom: 10px;
+      }
+      .hero::after { display: none; }
+      .badge, .save-pill { background: #e2e8f0 !important; color: #000 !important; border: none; }
+      .student-box { border: 1.5px solid #334155; box-shadow: none; padding: 9px 14px; margin-bottom: 10px; }
+      .part-banner { background: #f1f5f9 !important; color: #000 !important; border: 1.5px solid #334155; }
+      .topic-divider { background: #f1f5f9 !important; color: #000 !important; border: 1px solid #64748b; }
+      .q-card { border: 1px solid #94a3b8; box-shadow: none; padding: 9px 13px; margin-bottom: 8px; border-radius: 8px; display: block !important; }
+      .q-num { background: transparent; color: #000; padding: 0; min-width: auto; }
+      .opt-label { border: none; background: transparent !important; padding: 2px 4px; color: #000 !important; }
+      .opt-label input[type="radio"] { display: none; }
+      .opt-key { color: #000 !important; }
+      .essay-input { display: none !important; }
+      .canvas-wrap.empty-canvas { display: none !important; }
+      .canvas-wrap.has-drawing { border: 1px solid #94a3b8; display: block !important; }
+      .print-lines.show-on-print { display: block !important; margin-top: 4px; }
+      .explain { display: none !important; }
+      .q-group { display: block !important; }
+
+      body.print-with-keys .key-section {
+        display: block !important;
+        page-break-before: always;
+        break-before: page;
+        border: 1.5px solid #334155;
+      }
+      body.print-no-keys .key-section { display: none !important; }
+    }
+  </style>
+</head>
+<body class="print-no-keys">
+  <div class="container">
+    <div class="day-nav no-print">
+      <a class="day-link" href="index.html">📅 Day 2 — PKN &amp; B. Indonesia</a>
+      <a class="day-link" href="day3.html">📅 Day 3 — IPS &amp; English</a>
+      <a class="day-link" href="day4.html">📅 Day 4 — IPA &amp; Science</a>
+      <a class="day-link active" href="day5.html">📅 Last Day — Mathematics</a>
+    </div>
+
+    <header class="hero">
+      <div class="hero-top">
+        <span class="badge">Final Test P2D • Last Day • Mathematics</span>
+        <span class="save-pill" id="saveStatus">💾 Auto-Save Aktif</span>
+      </div>
+      <h1>Latihan Ujian Kelas 2 SD — Mathematics 🧮</h1>
+      <p>70 Pilihan Ganda (No. 1–70) + 10 Esai (No. 71–80) • Kotak berpetak untuk hitung bersusun pakai Pen Tablet!</p>
+    </header>
+
+    <section class="student-box">
+      <div class="student-field">Nama: <input type="text" id="studentName" placeholder="Tulis nama di sini..." oninput="saveMeta()" /></div>
+      <div class="student-field">Kelas: <input type="text" id="studentClass" value="2 SD (P2D)" oninput="saveMeta()" /></div>
+      <div class="student-field">Nilai: <input type="text" id="printScore" placeholder="________" readonly /></div>
+    </section>
+
+    <nav class="toolbar no-print">
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-all" onclick="switchTab('all')">📚 Semua (80)</button>
+        <button class="tab-btn" id="tab-p1" onclick="switchTab('p1')">🔢 Part 1 (1–35)</button>
+        <button class="tab-btn" id="tab-p2" onclick="switchTab('p2')">✖️ Part 2 (36–70)</button>
+        <button class="tab-btn" id="tab-essay" onclick="switchTab('essay')">✍️ Esai (71–80)</button>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="gradeQuiz()">✅ Cek Nilai</button>
+        <button class="btn btn-secondary" onclick="resetQuiz()">🔄 Ulangi</button>
+        <button class="btn btn-amber" id="parentBtn" onclick="handleParentAccess()">🔒 Kunci Ortu</button>
+        <button class="btn btn-blue" onclick="printPDF(false)">🖨️ PDF Soal</button>
+        <button class="btn btn-secondary hidden" id="pdfKeyBtn" onclick="printPDF(true)">🖨️ PDF + Kunci</button>
+      </div>
+    </nav>
+
+    <div class="status-bar no-print">
+      <span id="progressText">Terjawab: 0 / 80 soal (0%)</span>
+      <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <div class="score-banner no-print" id="scoreBanner">
+      <div class="score-stars" id="scoreStars">⭐⭐⭐</div>
+      <h2 id="scoreTitle">Nilai Pilihan Ganda: 0</h2>
+      <p id="scoreDesc">Ayo semangat berhitung!</p>
+    </div>
+
+    <main id="math-list"></main>
+
+    <!-- ANSWER KEY SECTION (LOCKED BEHIND PARENT PIN) -->
+    <section id="keySection" class="key-section">
+      <h3>🔑 Answer Key — Mathematics (80 Soal)</h3>
+      <h4>I. Multiple Choice (No. 1–70)</h4>
+      <div class="key-grid" id="key-math-pg"></div>
+      <h4>II. Essay (No. 71–80)</h4>
+      <ol class="essay-key-list" id="key-math-essay" start="71"></ol>
+    </section>
+  </div>
+
+  <!-- PIN MODAL -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal-card">
+      <h3>🔒 Mode Orang Tua</h3>
+      <p>Masukkan PIN Orang Tua untuk membuka Kunci Jawaban &amp; Pembahasan.</p>
+      <input type="password" inputmode="numeric" maxlength="6" class="pin-input" id="pinInput" placeholder="••••" onkeydown="if(event.key==='Enter') verifyPin()" />
+      <div class="pin-err" id="pinErr"></div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closePinModal()">Batal</button>
+        <button class="btn btn-blue" onclick="verifyPin()">Buka Kunci</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PARENT_PIN = "0707";
+    const STORAGE_KEY = "latihan_p2d_day5_v1";
+    const LETTERS = ["A", "B", "C"];
+
+    function makeNumberLine(vals) {
+      const w = 520, h = 76;
+      const startX = 40, endX = 480;
+      const step = (endX - startX) / (vals.length - 1);
+      let ticks = "";
+      vals.forEach((v, i) => {
+        const x = Math.round(startX + i * step);
+        const isBlank = v === "?";
+        ticks += `
+          <line x1="${x}" y1="24" x2="${x}" y2="42" stroke="#1e293b" stroke-width="2.5"/>
+          <text x="${x}" y="62" text-anchor="middle" font-size="14" font-weight="800" fill="${isBlank ? '#ea580c' : '#1e293b'}">${v}</text>
+        `;
+      });
+      return `
+        <div class="nl-wrap">
+          <svg viewBox="0 0 ${w} ${h}" width="${w}" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+            <line x1="20" y1="33" x2="${w - 20}" y2="33" stroke="#2563eb" stroke-width="3"/>
+            <polygon points="${w - 14},33 ${w - 26},27 ${w - 26},39" fill="#2563eb"/>
+            <polygon points="14,33 26,27 26,39" fill="#2563eb"/>
+            ${ticks}
+          </svg>
+        </div>
+      `;
+    }
+
+    function vstack(top, bottom, op) {
+      return `
+        <div class="vstack">
+          <span></span><span>${top}</span>
+          <span class="vop">${op}</span><span>${bottom}</span>
+          <div class="vline"></div>
+          <span class="vans">?</span>
+        </div>
+      `;
+    }
+
+    const MATH_QUESTIONS = [
+      // === TOPIC 1: NUMBERS (1 - 1,000) SYMBOL & WORDS (1-7) ===
+      {
+        part: "I. MULTIPLE CHOICE — PART 1 (No. 1–35)",
+        topic: "1. Numbers (1 – 1,000): Symbol & Words (No. 1–7)",
+        group: "p1",
+        type: "pg",
+        q: "How do you write 'three hundred and forty-five' in number symbol?",
+        opts: ["345", "354", "435"],
+        ans: 0,
+        exp: "Three hundred (300) + forty (40) + five (5) = 345."
+      },
+      {
+        group: "p1",
+        type: "pg",
+        q: "How do you write the number 608 in words?",
+        opts: ["Six hundred and eighty", "Six hundred and eight", "Sixty-eight"],
+        ans: 1,
+        exp: "608 has 6 hundreds, 0 tens, and 8 ones -> Six hundred and eight."
+      },
+      {
+        group: "p1",
+        type: "pg",
+        q: "What is the number symbol for 'nine hundred and twenty'?",
+        opts: ["902","290","920"],
+        ans: 2,
+        exp: "Nine hundred (900) + twenty (20) = 920."
+      },
+      {
+        group: "p1",
+        type: "pg",
+        q: "The number 1,000 is read as ....",
+        opts: ["One thousand","Ten hundred","One hundred"],
+        ans: 0,
+        exp: "1,000 in words is One thousand."
+      },
+      {
+        group: "p1",
+        type: "pg",
+        q: "How do you write 'five hundred and nineteen' in symbol?",
+        opts: ["590","519","591"],
+        ans: 1,
+        exp: "Five hundred (500) + nineteen (19) = 519."
+      },
+      {
+        group: "p1",
+        type: "pg",
+        q: "How do you read 770?",
+        opts: ["Seven hundred and seven","Seventy-seven","Seven hundred and seventy"],
+        ans: 2,
+        exp: "770 = Seven hundred and seventy."
+      },
+      {
+        group: "p1",
+        type: "pg",
+        q: "Which number comes right AFTER 499?",
+        opts: ["500","498","510"],
+        ans: 0,
+        exp: "499 + 1 = 500."
+      },
+
+      // === TOPIC 2: PLACE VALUE (8-14) ===
+      {
+        topic: "2. Place Value (No. 8–14)",
+        group: "p1",
+        type: "pg",
+        q: "In the number 582, what is the place value of the digit 8?",
+        opts: ["Hundreds", "Tens", "Ones"],
+        ans: 1,
+        exp: "In 582: 5 is in Hundreds, 8 is in Tens, 2 is in Ones."
+      },
+      {
+        group: "p1",
+        type: "pg",
+        q: "In the number 739, what is the VALUE of the digit 7?",
+        opts: ["7", "70", "700"],
+        ans: 2,
+        exp: "Digit 7 is in the hundreds place, so its value is 700."
+      },
+      {
+        group: "p1",
+        type: "pg",
+        q: "4 hundreds + 6 tens + 3 ones = ....",
+        opts: ["463", "436", "643"],
+        ans: 0,
+        exp: "400 + 60 + 3 = 463."
+      },
+      {
+        group: "p1",
+        type: "pg",
+        q: "What is the expanded form of 805?",
+        opts: ["800 + 50 + 0", "800 + 0 + 5", "80 + 5"],
+        ans: 1,
+        exp: "805 = 8 hundreds (800) + 0 tens (0) + 5 ones (5)."
+      },
+      {
+        group: "p1",
+        type: "pg",
+        q: "In the number 394, which digit is in the ONES place?",
+        opts: ["3", "9", "4"],
+        ans: 2,
+        exp: "The rightmost digit (4) is in the ones place."
+      },
+      {
+        group: "p1",
+        type: "pg",
+        q: "What number has 6 hundreds, 0 tens, and 9 ones?",
+        opts: ["609","690","906"],
+        ans: 0,
+        exp: "600 + 0 + 9 = 609."
+      },
+      {
+        group: "p1",
+        type: "pg",
+        q: "In 941, the digit 4 stands for ....",
+        opts: ["4", "40", "400"],
+        ans: 1,
+        exp: "Digit 4 is in the tens place, so it stands for 40."
+      },
+
+      // === TOPIC 3: NUMBER COMPARISON (<, >, =) (15-21) ===
+      {
+        topic: "3. Number Comparison (<, >, =) (No. 15–21)",
+        group: "p1",
+        type: "pg",
+        q: "Compare: 456 ___ 465",
+        opts: ["<", ">", "="],
+        ans: 0,
+        exp: "456 is smaller than 465 (5 tens < 6 tens), so 456 < 465."
+      },
+      {
+        group: "p1",
+        type: "pg",
+        q: "Compare: 720 ___ 702",
+        opts: ["<", ">", "="],
+        ans: 1,
+        exp: "720 is greater than 702, so 720 > 702."
+      },
+      {
+        group: "p1",
+        type: "pg",
+        q: "Compare: 300 + 40 + 5 ___ 345",
+        opts: ["<", ">", "="],
+        ans: 2,
+        exp: "300 + 40 + 5 equals 345, so use '='."
+      },
+      {
+        group: "p1",
+        type: "pg",
+        q: "Compare: 899 ___ 901",
+        opts: ["<", ">", "="],
+        ans: 0,
+        exp: "899 is less than 901 (8 hundreds < 9 hundreds)."
+      },
+      {
+        group: "p1",
+        type: "pg",
+        q: "Which number is the GREATEST among 512, 521, and 251?",
+        opts: ["521","512","251"],
+        ans: 0,
+        exp: "521 > 512 > 251, so 521 is the greatest."
+      },
+      {
+        group: "p1",
+        type: "pg",
+        q: "Which number is the SMALLEST among 604, 406, and 460?",
+        opts: ["604", "406", "460"],
+        ans: 1,
+        exp: "406 < 460 < 604, so 406 is the smallest."
+      },
+      {
+        group: "p1",
+        type: "pg",
+        q: "Arrange from SMALLEST to GREATEST: 325, 235, 352",
+        opts: ["325, 235, 352","352, 325, 235","235, 325, 352"],
+        ans: 2,
+        exp: "From smallest to greatest: 235, 325, 352."
+      },
+
+      // === TOPIC 4: NUMBER LINE (SKIP COUNTING) (22-28) ===
+      {
+        topic: "4. Number Line — Skip Counting (No. 22–28)",
+        group: "p1",
+        type: "pg",
+        q: "Skip count by 5s! What is the missing number on the number line?",
+        extraHtml: makeNumberLine(["10", "15", "20", "?", "30", "35"]),
+        opts: ["25","22","28"],
+        ans: 0,
+        exp: "Skip counting by 5s: 20 + 5 = 25."
+      },
+      {
+        group: "p1",
+        type: "pg",
+        q: "Skip count by 10s! What is the missing number?",
+        extraHtml: makeNumberLine(["120", "130", "140", "150", "?", "170"]),
+        opts: ["155", "160", "165"],
+        ans: 1,
+        exp: "Skip counting by 10s: 150 + 10 = 160."
+      },
+      {
+        group: "p1",
+        type: "pg",
+        q: "Skip count by 2s! Fill in the blank: 42, 44, 46, ___, 50",
+        opts: ["47","49","48"],
+        ans: 2,
+        exp: "Add 2 each time: 46 + 2 = 48."
+      },
+      {
+        group: "p1",
+        type: "pg",
+        q: "Skip count by 100s! What is the missing number?",
+        extraHtml: makeNumberLine(["300", "400", "?", "600", "700"]),
+        opts: ["500","450","550"],
+        ans: 0,
+        exp: "Add 100 each step: 400 + 100 = 500."
+      },
+      {
+        group: "p1",
+        type: "pg",
+        q: "Skip count by 3s! 12, 15, 18, ___, 24",
+        opts: ["20", "21", "22"],
+        ans: 1,
+        exp: "Add 3 each time: 18 + 3 = 21."
+      },
+      {
+        group: "p1",
+        type: "pg",
+        q: "Skip count by 50s! 150, 200, 250, ___, 350",
+        opts: ["275","325","300"],
+        ans: 2,
+        exp: "Add 50 each time: 250 + 50 = 300."
+      },
+      {
+        group: "p1",
+        type: "pg",
+        q: "Count BACKWARD by 5s! 65, 60, 55, ___, 45",
+        opts: ["50","52","48"],
+        ans: 0,
+        exp: "Subtract 5 each time: 55 - 5 = 50."
+      },
+
+      // === TOPIC 5: ADDITION & SUBTRACTION WITH/WITHOUT RENAMING (29-35) ===
+      {
+        topic: "5. Addition & Subtraction (With & Without Renaming) (No. 29–35)",
+        group: "p1",
+        type: "pg",
+        q: "Calculate (without renaming): 234 + 152 = ....",
+        opts: ["376","386","396"],
+        ans: 1,
+        exp: "200+100=300, 30+50=80, 4+2=6 -> 386."
+      },
+      {
+        group: "p1",
+        type: "pg",
+        q: "Calculate (with renaming): 168 + 257 = ....",
+        opts: ["415","325","425"],
+        ans: 2,
+        exp: "8+7=15 (write 5, carry 1); 6+5+1=12 (write 2, carry 1); 1+2+1=4 -> 425."
+      },
+      {
+        group: "p1",
+        type: "pg",
+        q: "Calculate (with renaming): 349 + 276 = ....",
+        opts: ["625","615","525"],
+        ans: 0,
+        exp: "349 + 276 = 625."
+      },
+      {
+        group: "p1",
+        type: "pg",
+        q: "Calculate (without renaming): 587 − 243 = ....",
+        opts: ["334","344","354"],
+        ans: 1,
+        exp: "5-2=3, 8-4=4, 7-3=4 -> 344."
+      },
+      {
+        group: "p1",
+        type: "pg",
+        q: "Calculate (with renaming): 432 − 158 = ....",
+        opts: ["374","284","274"],
+        ans: 2,
+        exp: "432 − 158 = 274 (borrow from tens and hundreds)."
+      },
+      {
+        group: "p1",
+        type: "pg",
+        q: "Calculate (with renaming): 600 − 245 = ....",
+        opts: ["355", "365", "455"],
+        ans: 0,
+        exp: "600 − 245 = 355."
+      },
+      {
+        group: "p1",
+        type: "pg",
+        q: "Find the result of 524 − 189 = ....",
+        opts: ["345", "335", "435"],
+        ans: 1,
+        exp: "524 − 189 = 335."
+      },
+
+      // === TOPIC 6: MULTIPLICATION (36-42) ===
+      {
+        part: "I. MULTIPLE CHOICE — PART 2 (No. 36–70)",
+        topic: "6. Multiplication (No. 36–42)",
+        group: "p2",
+        type: "pg",
+        q: "4 + 4 + 4 + 4 + 4 in multiplication form is ....",
+        opts: ["5 × 5","4 × 4","5 × 4"],
+        ans: 2,
+        exp: "There are 5 groups of 4, written as 5 × 4 = 20."
+      },
+      {
+        group: "p2",
+        type: "pg",
+        q: "6 × 7 = ....",
+        opts: ["42","36","48"],
+        ans: 0,
+        exp: "6 × 7 = 42."
+      },
+      {
+        group: "p2",
+        type: "pg",
+        q: "8 × 4 = ....",
+        opts: ["28", "32", "36"],
+        ans: 1,
+        exp: "8 × 4 = 32."
+      },
+      {
+        group: "p2",
+        type: "pg",
+        q: "9 × 5 = ....",
+        opts: ["40","54","45"],
+        ans: 2,
+        exp: "9 × 5 = 45."
+      },
+      {
+        group: "p2",
+        type: "pg",
+        q: "7 × 8 = ....",
+        opts: ["56","54","63"],
+        ans: 0,
+        exp: "7 × 8 = 56."
+      },
+      {
+        group: "p2",
+        type: "pg",
+        q: "9 × 0 = ....",
+        opts: ["1","0","9"],
+        ans: 1,
+        exp: "Any number multiplied by 0 equals 0."
+      },
+      {
+        group: "p2",
+        type: "pg",
+        q: "Which multiplication gives the result 36?",
+        opts: ["4 × 8","7 × 5","6 × 6"],
+        ans: 2,
+        exp: "6 × 6 = 36 (4×8=32, 7×5=35)."
+      },
+
+      // === TOPIC 7: VERTICAL MULTIPLICATION WITH & WITHOUT RENAMING (43-49) ===
+      {
+        topic: "7. Vertical Multiplication (With & Without Renaming) (No. 43–49)",
+        group: "p2",
+        type: "pg",
+        q: "Solve this vertical multiplication (without renaming):",
+        extraHtml: vstack("23", "3", "×"),
+        opts: ["69","66","96"],
+        ans: 0,
+        exp: "3×3=9, 2×3=6 -> 69."
+      },
+      {
+        group: "p2",
+        type: "pg",
+        q: "Solve this vertical multiplication (without renaming):",
+        extraHtml: vstack("41", "2", "×"),
+        opts: ["84","82","62"],
+        ans: 1,
+        exp: "1×2=2, 4×2=8 -> 82."
+      },
+      {
+        group: "p2",
+        type: "pg",
+        q: "Solve this vertical multiplication (with renaming):",
+        extraHtml: vstack("27", "3", "×"),
+        opts: ["71","91","81"],
+        ans: 2,
+        exp: "7×3=21 (write 1, carry 2); 2×3=6, 6+2=8 -> 81."
+      },
+      {
+        group: "p2",
+        type: "pg",
+        q: "Solve this vertical multiplication (with renaming):",
+        extraHtml: vstack("36", "4", "×"),
+        opts: ["144","124","154"],
+        ans: 0,
+        exp: "6×4=24 (write 4, carry 2); 3×4=12, 12+2=14 -> 144."
+      },
+      {
+        group: "p2",
+        type: "pg",
+        q: "Solve this vertical multiplication (with renaming):",
+        extraHtml: vstack("48", "5", "×"),
+        opts: ["230", "240", "250"],
+        ans: 1,
+        exp: "8×5=40 (write 0, carry 4); 4×5=20, 20+4=24 -> 240."
+      },
+      {
+        group: "p2",
+        type: "pg",
+        q: "Solve this vertical multiplication (without renaming):",
+        extraHtml: vstack("123", "3", "×"),
+        opts: ["396","359","369"],
+        ans: 2,
+        exp: "3×3=9, 2×3=6, 1×3=3 -> 369."
+      },
+      {
+        group: "p2",
+        type: "pg",
+        q: "Solve this vertical multiplication (with renaming):",
+        extraHtml: vstack("145", "2", "×"),
+        opts: ["290","280","300"],
+        ans: 0,
+        exp: "5×2=10 (write 0, carry 1); 4×2+1=9; 1×2=2 -> 290."
+      },
+
+      // === TOPIC 8: DIVISION (50-56) ===
+      {
+        topic: "8. Division (No. 50–56)",
+        group: "p2",
+        type: "pg",
+        q: "24 ÷ 4 = ....",
+        opts: ["5", "6", "7"],
+        ans: 1,
+        exp: "Because 6 × 4 = 24, so 24 ÷ 4 = 6."
+      },
+      {
+        group: "p2",
+        type: "pg",
+        q: "35 ÷ 5 = ....",
+        opts: ["6","8","7"],
+        ans: 2,
+        exp: "7 × 5 = 35, so 35 ÷ 5 = 7."
+      },
+      {
+        group: "p2",
+        type: "pg",
+        q: "48 ÷ 6 = ....",
+        opts: ["8","7","9"],
+        ans: 0,
+        exp: "8 × 6 = 48, so 48 ÷ 6 = 8."
+      },
+      {
+        group: "p2",
+        type: "pg",
+        q: "63 ÷ 9 = ....",
+        opts: ["6", "7", "8"],
+        ans: 1,
+        exp: "7 × 9 = 63, so 63 ÷ 9 = 7."
+      },
+      {
+        group: "p2",
+        type: "pg",
+        q: "56 ÷ 7 = ....",
+        opts: ["7","9","8"],
+        ans: 2,
+        exp: "8 × 7 = 56, so 56 ÷ 7 = 8."
+      },
+      {
+        group: "p2",
+        type: "pg",
+        q: "72 ÷ 8 = ....",
+        opts: ["9","8","10"],
+        ans: 0,
+        exp: "9 × 8 = 72, so 72 ÷ 8 = 9."
+      },
+      {
+        group: "p2",
+        type: "pg",
+        q: "18 − 6 − 6 − 6 = 0. The division sentence for this is ....",
+        opts: ["18 ÷ 3 = 3","18 ÷ 6 = 3","18 ÷ 6 = 6"],
+        ans: 1,
+        exp: "We subtract 6 three times from 18, so 18 ÷ 6 = 3."
+      },
+
+      // === TOPIC 9: MIX COUNTING (ADDITION & SUBTRACTION) (57-63) ===
+      {
+        topic: "9. Mix Counting — Addition & Subtraction (No. 57–63)",
+        group: "p2",
+        type: "pg",
+        q: "125 + 45 − 30 = ....",
+        opts: ["130","150","140"],
+        ans: 2,
+        exp: "125 + 45 = 170; 170 − 30 = 140."
+      },
+      {
+        group: "p2",
+        type: "pg",
+        q: "250 − 80 + 45 = ....",
+        opts: ["215","205","225"],
+        ans: 0,
+        exp: "250 − 80 = 170; 170 + 45 = 215."
+      },
+      {
+        group: "p2",
+        type: "pg",
+        q: "310 + 90 − 150 = ....",
+        opts: ["240", "250", "260"],
+        ans: 1,
+        exp: "310 + 90 = 400; 400 − 150 = 250."
+      },
+      {
+        group: "p2",
+        type: "pg",
+        q: "400 − 125 + 65 = ....",
+        opts: ["330","350","340"],
+        ans: 2,
+        exp: "400 − 125 = 275; 275 + 65 = 340."
+      },
+      {
+        group: "p2",
+        type: "pg",
+        q: "185 + 115 − 95 = ....",
+        opts: ["205","195","215"],
+        ans: 0,
+        exp: "185 + 115 = 300; 300 − 95 = 205."
+      },
+      {
+        group: "p2",
+        type: "pg",
+        q: "520 − 220 + 135 = ....",
+        opts: ["425", "435", "445"],
+        ans: 1,
+        exp: "520 − 220 = 300; 300 + 135 = 435."
+      },
+      {
+        group: "p2",
+        type: "pg",
+        q: "248 + 152 − 175 = ....",
+        opts: ["215","235","225"],
+        ans: 2,
+        exp: "248 + 152 = 400; 400 − 175 = 225."
+      },
+
+      // === TOPIC 10: WORD PROBLEMS (+, -, ×, ÷) (64-70) ===
+      {
+        topic: "10. Word Problems (Addition, Subtraction, Multiplication & Division) (No. 64–70)",
+        group: "p2",
+        type: "pg",
+        q: "Raka has 145 marbles. His brother gives him 128 more marbles. How many marbles does Raka have now?",
+        opts: ["273","263","283"],
+        ans: 0,
+        exp: "145 + 128 = 273 marbles."
+      },
+      {
+        group: "p2",
+        type: "pg",
+        q: "A bakery made 350 donuts in the morning. By afternoon, 185 donuts were sold. How many donuts are left?",
+        opts: ["155", "165", "175"],
+        ans: 1,
+        exp: "350 − 185 = 165 donuts left."
+      },
+      {
+        group: "p2",
+        type: "pg",
+        q: "There are 6 boxes of pencils. Each box has 8 pencils. How many pencils are there in total?",
+        opts: ["42","54","48"],
+        ans: 2,
+        exp: "6 × 8 = 48 pencils."
+      },
+      {
+        group: "p2",
+        type: "pg",
+        q: "Mother bought 36 cookies and shared them equally among 4 children. How many cookies does each child get?",
+        opts: ["9","8","10"],
+        ans: 0,
+        exp: "36 ÷ 4 = 9 cookies each."
+      },
+      {
+        group: "p2",
+        type: "pg",
+        q: "A fruit seller has 240 apples. He sells 95 apples and then receives 60 fresh apples. How many apples does he have now?",
+        opts: ["195", "205", "215"],
+        ans: 1,
+        exp: "240 − 95 = 145; 145 + 60 = 205 apples."
+      },
+      {
+        group: "p2",
+        type: "pg",
+        q: "One bus can carry 24 students. How many students can 3 buses carry?",
+        opts: ["62","82","72"],
+        ans: 2,
+        exp: "24 × 3 = 72 students."
+      },
+      {
+        group: "p2",
+        type: "pg",
+        q: "There are 45 books to be placed equally on 5 shelves. How many books are on each shelf?",
+        opts: ["9","8","10"],
+        ans: 0,
+        exp: "45 ÷ 5 = 9 books on each shelf."
+      },
+
+      // === II. ESSAY (71-80) ===
+      {
+        part: "II. ESSAY (No. 71–80 — Write your steps & answers using the Tablet Pen or Typing Mode!)",
+        group: "essay",
+        type: "essay",
+        q: "Write these numbers in WORDS and SYMBOLS:\na. 742 in words = ....\nb. 'Five hundred and six' in symbol = ....",
+        ansText: "a. Seven hundred and forty-two. b. 506."
+      },
+      {
+        group: "essay",
+        type: "essay",
+        q: "For the number 869:\na. What is the place value of 8?\nb. What is the value of 6?\nc. Write 869 in expanded form!",
+        ansText: "a. Hundreds, b. 60, c. 800 + 60 + 9."
+      },
+      {
+        group: "essay",
+        type: "essay",
+        q: "Fill in with <, >, or = :\na. 538 ___ 583\nb. 910 ___ 901\nc. 400 + 20 + 7 ___ 427",
+        ansText: "a. < (538 < 583), b. > (910 > 901), c. = (427 = 427)."
+      },
+      {
+        group: "essay",
+        type: "essay",
+        q: "Complete the skip counting patterns:\na. By 5s: 35, 40, ___, ___, 55\nb. By 20s: 120, 140, ___, ___, 200",
+        ansText: "a. 45, 50. b. 160, 180."
+      },
+      {
+        group: "essay",
+        type: "essay",
+        q: "Calculate using vertical working (show your steps):\na. 378 + 265 = ....\nb. 542 − 187 = ....",
+        ansText: "a. 378 + 265 = 643. b. 542 − 187 = 355."
+      },
+      {
+        group: "essay",
+        type: "essay",
+        q: "Solve these vertical multiplications (show your steps):\na. 34 × 2 = ....\nb. 47 × 4 = ....",
+        ansText: "a. 34 × 2 = 68. b. 47 × 4 = 188."
+      },
+      {
+        group: "essay",
+        type: "essay",
+        q: "Solve these divisions:\na. 42 ÷ 6 = ....\nb. 64 ÷ 8 = ....\nc. 81 ÷ 9 = ....",
+        ansText: "a. 7, b. 8, c. 9."
+      },
+      {
+        group: "essay",
+        type: "essay",
+        q: "Calculate the mixed counting (show your steps):\na. 235 + 145 − 120 = ....\nb. 500 − 165 + 85 = ....",
+        ansText: "a. 235 + 145 = 380; 380 − 120 = 260. b. 500 − 165 = 335; 335 + 85 = 420."
+      },
+      {
+        group: "essay",
+        type: "essay",
+        q: "Word Problem: A farmer has 4 baskets. Each basket contains 28 oranges. How many oranges does the farmer have in total? (Write the number sentence and answer!)",
+        ansText: "4 × 28 = 112 oranges."
+      },
+      {
+        group: "essay",
+        type: "essay",
+        q: "Word Problem: Dina had 215 stickers. She gave 68 stickers to her sister and bought 45 new stickers. How many stickers does Dina have now? (Write the steps!)",
+        ansText: "215 − 68 = 147; 147 + 45 = 192 stickers."
+      }
+    ];
+
+    let currentTab = "all";
+    let parentUnlocked = false;
+    let isGraded = false;
+    let state = {
+      name: "",
+      kelas: "2 SD (P2D)",
+      pg: {},
+      essayText: {},
+      essayMode: {},
+      drawings: {}
+    };
+    const canvasControllers = {};
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+      } catch (e) {}
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const pill = document.getElementById("saveStatus");
+        if (pill) pill.textContent = "💾 Tersimpan otomatis";
+      } catch (e) {}
+    }
+
+    function saveMeta() {
+      state.name = document.getElementById("studentName").value;
+      state.kelas = document.getElementById("studentClass").value;
+      persistState();
+    }
+
+    function renderAll() {
+      const container = document.getElementById("math-list");
+      const pgKeyGrid = document.getElementById("key-math-pg");
+      const essayKeyList = document.getElementById("key-math-essay");
+
+      let html = "";
+      let pgKeyHtml = "";
+      let essayKeyHtml = "";
+
+      MATH_QUESTIONS.forEach((item, idx) => {
+        const num = idx + 1;
+        const qId = `math-${num}`;
+
+        if (item.part) html += `<div class="part-banner q-group grp-${item.group}">${item.part}</div>`;
+        if (item.topic) html += `<div class="topic-divider q-group grp-${item.group}">${item.topic}</div>`;
+
+        const formattedQ = item.q.replace(/\n/g, "<br/>");
+        html += `<div class="q-card q-group grp-${item.group}" id="card-${qId}">`;
+        html += `<p class="q-text"><span class="q-num">${num}</span> ${formattedQ}</p>`;
+        if (item.extraHtml) html += item.extraHtml;
+
+        if (item.type === "pg") {
+          html += `<div class="options">`;
+          item.opts.forEach((opt, oIdx) => {
+            html += `
+              <label class="opt-label" id="lbl-${qId}-${oIdx}">
+                <input type="radio" name="${qId}" value="${oIdx}" onchange="selectAns('${qId}', ${oIdx})" />
+                <span class="opt-key">${LETTERS[oIdx]}.</span>
+                <span>${opt}</span>
+              </label>
+            `;
+          });
+          html += `</div>`;
+          html += `<div class="explain" id="exp-${qId}"><strong>Answer: ${LETTERS[item.ans]}.</strong> ${item.exp}</div>`;
+          pgKeyHtml += `<div class="key-item">${num}. ${LETTERS[item.ans]}</div>`;
+        } else {
+          html += `
+            <div class="essay-tools no-print">
+              <div class="mode-switch">
+                <button type="button" class="mini-btn active" id="mode-pen-${qId}" onclick="setEssayMode('${qId}', 'pen')">✍️ Tulis Pen</button>
+                <button type="button" class="mini-btn" id="mode-type-${qId}" onclick="setEssayMode('${qId}', 'type')">⌨️ Ketik</button>
+              </div>
+              <div class="pen-controls" id="pencontrols-${qId}">
+                <button type="button" class="color-dot active" id="col-blue-${qId}" style="background:#1d4ed8;" title="Pena Biru" onclick="setPenColor('${qId}', '#1d4ed8', 'blue')"></button>
+                <button type="button" class="color-dot" id="col-black-${qId}" style="background:#0f172a;" title="Pena Hitam" onclick="setPenColor('${qId}', '#0f172a', 'black')"></button>
+                <button type="button" class="tool-chip" onclick="undoCanvas('${qId}')">↩️ Undo</button>
+                <button type="button" class="tool-chip" onclick="clearCanvas('${qId}')">🧹 Hapus</button>
+              </div>
+            </div>
+            <div class="canvas-wrap empty-canvas" id="cwrap-${qId}">
+              <canvas class="pen-canvas" id="canvas-${qId}"></canvas>
+              <span class="canvas-hint">Tulis cara hitung &amp; jawaban pakai pen / jari</span>
+            </div>
+            <textarea class="essay-input hidden" id="essay-${qId}" placeholder="Ketik cara &amp; jawabanmu di sini..." oninput="inputEssay('${qId}', this.value)"></textarea>
+            <div class="print-lines show-on-print" id="plines-${qId}">
+              <div class="print-line"></div>
+              <div class="print-line"></div>
+              <div class="print-line"></div>
+            </div>
+            <div class="explain" id="exp-${qId}"><strong>Answer Key:</strong> ${item.ansText}</div>
+          `;
+          essayKeyHtml += `<li>${item.ansText}</li>`;
+        }
+
+        html += `</div>`;
+      });
+
+      container.innerHTML = html;
+      pgKeyGrid.innerHTML = pgKeyHtml;
+      essayKeyList.innerHTML = essayKeyHtml;
+    }
+
+    function initCanvases() {
+      MATH_QUESTIONS.forEach((q, idx) => {
+        if (q.type !== "essay") return;
+        const id = `math-${idx + 1}`;
+        const canvas = document.getElementById(`canvas-${id}`);
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const ctrl = {
+          canvas,
+          ctx,
+          drawing: false,
+          color: "#1d4ed8",
+          strokes: [],
+          currentStroke: null,
+          initialized: false
+        };
+        canvasControllers[id] = ctrl;
+
+        function resizeCanvas() {
+          const rect = canvas.getBoundingClientRect();
+          if (rect.width === 0) return;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.round(rect.width * dpr);
+          canvas.height = Math.round(rect.height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          redraw(ctrl);
+          if (!ctrl.initialized && state.drawings[id]) {
+            const img = new Image();
+            img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+            img.src = state.drawings[id];
+            markCanvasHasDrawing(id, true);
+          }
+          ctrl.initialized = true;
+        }
+
+        function redraw(c) {
+          const rect = c.canvas.getBoundingClientRect();
+          c.ctx.clearRect(0, 0, rect.width, rect.height);
+          c.strokes.forEach(st => {
+            c.ctx.beginPath();
+            c.ctx.strokeStyle = st.color;
+            c.ctx.lineWidth = st.width;
+            st.pts.forEach((p, i) => {
+              if (i === 0) c.ctx.moveTo(p.x, p.y);
+              else c.ctx.lineTo(p.x, p.y);
+            });
+            c.ctx.stroke();
+          });
+        }
+
+        function getPos(e) {
+          const r = canvas.getBoundingClientRect();
+          return { x: e.clientX - r.left, y: e.clientY - r.top };
+        }
+
+        canvas.addEventListener("pointerdown", e => {
+          if (!ctrl.initialized) resizeCanvas();
+          canvas.setPointerCapture(e.pointerId);
+          ctrl.drawing = true;
+          const pt = getPos(e);
+          const width = e.pointerType === "pen" ? 2.4 : 2.8;
+          ctrl.currentStroke = { color: ctrl.color, width, pts: [pt] };
+          ctrl.strokes.push(ctrl.currentStroke);
+          ctx.beginPath();
+          ctx.strokeStyle = ctrl.color;
+          ctx.lineWidth = width;
+          ctx.moveTo(pt.x, pt.y);
+          ctx.lineTo(pt.x + 0.1, pt.y + 0.1);
+          ctx.stroke();
+        });
+
+        canvas.addEventListener("pointermove", e => {
+          if (!ctrl.drawing || !ctrl.currentStroke) return;
+          const pt = getPos(e);
+          ctrl.currentStroke.pts.push(pt);
+          ctx.lineTo(pt.x, pt.y);
+          ctx.stroke();
+        });
+
+        function finishStroke() {
+          if (!ctrl.drawing) return;
+          ctrl.drawing = false;
+          ctrl.currentStroke = null;
+          saveCanvasData(id);
+        }
+
+        canvas.addEventListener("pointerup", finishStroke);
+        canvas.addEventListener("pointercancel", finishStroke);
+
+        ctrl.resize = resizeCanvas;
+        ctrl.redraw = () => redraw(ctrl);
+        resizeCanvas();
+      });
+    }
+
+    function markCanvasHasDrawing(qId, has) {
+      const wrap = document.getElementById(`cwrap-${qId}`);
+      const plines = document.getElementById(`plines-${qId}`);
+      if (wrap) {
+        wrap.classList.toggle("has-drawing", has);
+        wrap.classList.toggle("empty-canvas", !has);
+      }
+      if (plines) plines.classList.toggle("show-on-print", !has);
+    }
+
+    function saveCanvasData(qId) {
+      const ctrl = canvasControllers[qId];
+      if (!ctrl) return;
+      state.drawings[qId] = ctrl.canvas.toDataURL("image/png");
+      markCanvasHasDrawing(qId, true);
+      persistState();
+      updateProgress();
+    }
+
+    function setPenColor(qId, hex, name) {
+      const ctrl = canvasControllers[qId];
+      if (ctrl) ctrl.color = hex;
+      document.getElementById(`col-blue-${qId}`).classList.toggle("active", name === "blue");
+      document.getElementById(`col-black-${qId}`).classList.toggle("active", name === "black");
+    }
+
+    function undoCanvas(qId) {
+      const ctrl = canvasControllers[qId];
+      if (!ctrl) return;
+      ctrl.strokes.pop();
+      ctrl.redraw();
+      if (ctrl.strokes.length === 0) {
+        delete state.drawings[qId];
+        markCanvasHasDrawing(qId, false);
+      } else {
+        state.drawings[qId] = ctrl.canvas.toDataURL("image/png");
+      }
+      persistState();
+      updateProgress();
+    }
+
+    function clearCanvas(qId) {
+      const ctrl = canvasControllers[qId];
+      if (!ctrl) return;
+      ctrl.strokes = [];
+      ctrl.redraw();
+      delete state.drawings[qId];
+      markCanvasHasDrawing(qId, false);
+      persistState();
+      updateProgress();
+    }
+
+    function setEssayMode(qId, mode) {
+      state.essayMode[qId] = mode;
+      const isPen = mode === "pen";
+      document.getElementById(`mode-pen-${qId}`).classList.toggle("active", isPen);
+      document.getElementById(`mode-type-${qId}`).classList.toggle("active", !isPen);
+      document.getElementById(`pencontrols-${qId}`).classList.toggle("hidden", !isPen);
+      document.getElementById(`cwrap-${qId}`).classList.toggle("hidden", !isPen);
+      document.getElementById(`essay-${qId}`).classList.toggle("hidden", isPen);
+      if (isPen && canvasControllers[qId]) setTimeout(() => canvasControllers[qId].resize(), 20);
+      persistState();
+    }
+
+    function selectAns(qId, optIdx) {
+      state.pg[qId] = optIdx;
+      for (let i = 0; i < 3; i++) {
+        const lbl = document.getElementById(`lbl-${qId}-${i}`);
+        if (lbl) {
+          lbl.classList.remove("selected", "correct", "wrong");
+          if (i === optIdx) lbl.classList.add("selected");
+        }
+      }
+      persistState();
+      updateProgress();
+    }
+
+    function inputEssay(qId, val) {
+      if (val.trim().length > 0) state.essayText[qId] = val;
+      else delete state.essayText[qId];
+      persistState();
+      updateProgress();
+    }
+
+    function restoreUI() {
+      document.getElementById("studentName").value = state.name || "";
+      document.getElementById("studentClass").value = state.kelas || "2 SD (P2D)";
+
+      Object.entries(state.pg || {}).forEach(([qId, optIdx]) => {
+        const radio = document.querySelector(`input[name="${qId}"][value="${optIdx}"]`);
+        if (radio) radio.checked = true;
+        const lbl = document.getElementById(`lbl-${qId}-${optIdx}`);
+        if (lbl) lbl.classList.add("selected");
+      });
+
+      Object.entries(state.essayText || {}).forEach(([qId, val]) => {
+        const ta = document.getElementById(`essay-${qId}`);
+        if (ta) ta.value = val;
+      });
+
+      Object.entries(state.essayMode || {}).forEach(([qId, mode]) => {
+        if (mode === "type") setEssayMode(qId, "type");
+      });
+    }
+
+    function isAnswered(qId, type) {
+      if (type === "pg") return state.pg[qId] !== undefined;
+      return Boolean((state.essayText[qId] && state.essayText[qId].trim()) || state.drawings[qId]);
+    }
+
+    function updateProgress() {
+      const total = MATH_QUESTIONS.length;
+      let answered = 0;
+      MATH_QUESTIONS.forEach((item, i) => {
+        if (isAnswered(`math-${i + 1}`, item.type)) answered++;
+      });
+      const pct = Math.round((answered / total) * 100);
+      document.getElementById("progressText").textContent = `Terjawab: ${answered} / ${total} soal (${pct}%)`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      ["all", "p1", "p2", "essay"].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle("active", t === tab);
+      });
+      document.querySelectorAll(".q-group").forEach(el => {
+        if (tab === "all") el.classList.remove("hidden");
+        else el.classList.toggle("hidden", !el.classList.contains(`grp-${tab}`));
+      });
+      setTimeout(() => Object.values(canvasControllers).forEach(c => c.resize()), 30);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function applyReviewVisibility() {
+      MATH_QUESTIONS.forEach((item, idx) => {
+        const qId = `math-${idx + 1}`;
+        const exp = document.getElementById(`exp-${qId}`);
+        if (item.type === "pg") {
+          const picked = state.pg[qId];
+          for (let i = 0; i < 3; i++) {
+            const lbl = document.getElementById(`lbl-${qId}-${i}`);
+            lbl.classList.remove("selected", "correct", "wrong");
+            if (parentUnlocked && isGraded) {
+              if (i === item.ans) lbl.classList.add("correct");
+              else if (picked === i && picked !== item.ans) lbl.classList.add("wrong");
+            } else if (picked === i) {
+              lbl.classList.add("selected");
+            }
+          }
+        }
+        if (exp) exp.classList.toggle("show", parentUnlocked && isGraded);
+      });
+    }
+
+    function gradeQuiz() {
+      isGraded = true;
+      let totalPG = 0;
+      let correctPG = 0;
+      let totalEssay = 0;
+
+      MATH_QUESTIONS.forEach((item, idx) => {
+        const qId = `math-${idx + 1}`;
+        if (item.type === "pg") {
+          totalPG++;
+          if (state.pg[qId] === item.ans) correctPG++;
+        } else {
+          totalEssay++;
+        }
+      });
+
+      const scorePG = Math.round((correctPG / totalPG) * 100);
+      let stars = "⭐⭐";
+      let praise = "Terus semangat berlatih ya! 💪";
+      if (scorePG >= 90) {
+        stars = "🌟🌟🌟🌟🌟";
+        praise = "Hebat sekali! Jago Matematika nih! 🎉";
+      } else if (scorePG >= 75) {
+        stars = "⭐⭐⭐⭐";
+        praise = "Bagus sekali! Sedikit lagi sempurna! 👏";
+      } else if (scorePG >= 60) {
+        stars = "⭐⭐⭐";
+        praise = "Cukup baik! Ayo teliti lagi hitungannya ya! 😊";
+      }
+
+      if (!parentUnlocked) {
+        praise += " (Minta Ayah/Ibu buka 🔒 Kunci Ortu untuk melihat pembahasan & koreksi esai.)";
+      }
+
+      document.getElementById("scoreStars").textContent = stars;
+      document.getElementById("scoreTitle").textContent = `Nilai Pilihan Ganda: ${scorePG} (Benar ${correctPG} dari ${totalPG} PG + ${totalEssay} Esai)`;
+      document.getElementById("scoreDesc").textContent = praise;
+      document.getElementById("scoreBanner").classList.add("show");
+      document.getElementById("printScore").value = `${scorePG} (PG)`;
+
+      applyReviewVisibility();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetQuiz() {
+      if (!confirm("Yakin mau mengulangi dan menghapus semua jawaban Matematika?")) return;
+      isGraded = false;
+      MATH_QUESTIONS.forEach((item, idx) => {
+        const qId = `math-${idx + 1}`;
+        if (item.type === "pg") {
+          delete state.pg[qId];
+          document.querySelectorAll(`input[name="${qId}"]`).forEach(el => (el.checked = false));
+          for (let i = 0; i < 3; i++) {
+            const lbl = document.getElementById(`lbl-${qId}-${i}`);
+            if (lbl) lbl.classList.remove("selected", "correct", "wrong");
+          }
+        } else {
+          delete state.essayText[qId];
+          const ta = document.getElementById(`essay-${qId}`);
+          if (ta) ta.value = "";
+          clearCanvas(qId);
+        }
+        const exp = document.getElementById(`exp-${qId}`);
+        if (exp) exp.classList.remove("show");
+      });
+      document.getElementById("scoreBanner").classList.remove("show");
+      document.getElementById("printScore").value = "";
+      persistState();
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function handleParentAccess() {
+      if (parentUnlocked) {
+        const sec = document.getElementById("keySection");
+        sec.classList.toggle("show");
+        if (sec.classList.contains("show")) sec.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      document.getElementById("pinInput").value = "";
+      document.getElementById("pinErr").textContent = "";
+      document.getElementById("pinModal").classList.add("show");
+      setTimeout(() => document.getElementById("pinInput").focus(), 50);
+    }
+
+    function closePinModal() {
+      document.getElementById("pinModal").classList.remove("show");
+    }
+
+    function verifyPin() {
+      const val = document.getElementById("pinInput").value.trim();
+      if (val === PARENT_PIN) {
+        parentUnlocked = true;
+        closePinModal();
+        const btn = document.getElementById("parentBtn");
+        btn.textContent = "🔓 Kunci Terbuka";
+        btn.classList.remove("btn-amber");
+        btn.classList.add("btn-unlocked");
+        document.getElementById("pdfKeyBtn").classList.remove("hidden");
+        document.getElementById("keySection").classList.add("show");
+        applyReviewVisibility();
+        document.getElementById("keySection").scrollIntoView({ behavior: "smooth" });
+      } else {
+        document.getElementById("pinErr").textContent = "PIN salah! Coba lagi ya.";
+        document.getElementById("pinInput").value = "";
+        document.getElementById("pinInput").focus();
+      }
+    }
+
+    function printPDF(withKeys) {
+      if (withKeys && !parentUnlocked) {
+        handleParentAccess();
+        return;
+      }
+      document.body.classList.remove("print-with-keys", "print-no-keys");
+      document.body.classList.add(withKeys ? "print-with-keys" : "print-no-keys");
+      window.print();
+    }
+
+    // Boot
+    loadState();
+    renderAll();
+    initCanvases();
+    restoreUI();
+    updateProgress();
+  </script>
+</body>
+</html>
